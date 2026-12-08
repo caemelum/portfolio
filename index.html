@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-view="map">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Carmelo Marc D. Balsarza — Resume</title>
+    <meta name="description" content="Fourth-Year Computer Engineering Student seeking an on-the-job training opportunity beginning January 2027. Explore projects, skills, experience, and education.">
+    <link rel="canonical" href="https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Carmelo Marc D. Balsarza — Resume">
+    <meta property="og:description" content="Fourth-Year Computer Engineering Student seeking an on-the-job training opportunity beginning January 2027.">
+    <meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/">
+    <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/assets/og-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Carmelo Marc D. Balsarza — Resume">
+    <meta name="twitter:description" content="Fourth-Year Computer Engineering Student seeking an on-the-job training opportunity beginning January 2027.">
+    <meta name="twitter:image" content="https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/assets/og-preview.png">
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("career-map-theme");
+        if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="data/resume.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#resume-content">Skip to resume</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Career map home">
+        <span class="wordmark-mark" aria-hidden="true">CM</span>
+        <span>CAREER MAP <span class="wordmark-dot">/</span> RESUME</span>
+      </a>
+      <nav class="toolbar" aria-label="Display settings">
+        <button class="toolbar-button" id="view-toggle" type="button" aria-pressed="false">Plain resume</button>
+        <button class="toolbar-button theme-button" id="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">Use dark mode</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero page-shell" aria-labelledby="person-name">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> <span id="availability-copy"></span></p>
+          <h1 id="person-name"></h1>
+          <p class="role-line" id="person-role"></p>
+          <p class="hero-summary" id="person-summary"></p>
+          <div class="hero-actions">
+            <a class="button button-primary" id="contact-link" href="mailto:carmelo.balsarza@gmail.com">
+              Contact <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-secondary" id="pdf-link" href="assets/resume.pdf" aria-disabled="true">
+              Download PDF <span class="pdf-status" id="pdf-status">PDF not added yet</span>
+            </a>
+          </div>
+          <p class="hero-email">Or email <a id="hero-email" href="mailto:carmelo.balsarza@gmail.com">carmelo.balsarza@gmail.com</a></p>
+        </div>
+        <aside class="hero-side" aria-label="Route map note">
+          <span class="hero-side-index">01 <span aria-hidden="true">/</span> 06</span>
+          <span class="hero-side-stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120" role="presentation">
+              <circle cx="60" cy="60" r="48"></circle>
+              <circle cx="60" cy="60" r="39"></circle>
+              <path d="M29 60h38a13 13 0 0 0 0-26H47a13 13 0 0 0 0 26h27a13 13 0 0 1 0 26H52a13 13 0 0 1-13-13"></path>
+              <circle cx="39" cy="73" r="5"></circle>
+              <circle cx="73" cy="47" r="5"></circle>
+            </svg>
+          </span>
+          <span class="hero-side-caption">A route through<br>what I’ve learned.</span>
+        </aside>
+      </section>
+
+      <div class="map-intro page-shell" data-map-only>
+        <div>
+          <p class="eyebrow section-kicker">THE ROUTE MAP</p>
+          <h2>Stops along the way<span class="heading-period">.</span></h2>
+        </div>
+        <p class="map-instructions">Open any station for its ticket. Use <kbd>Tab</kbd> to move between stops.</p>
+      </div>
+
+      <div id="resume-content" class="resume-content page-shell" tabindex="-1">
+        <section class="resume-section route-section" id="experience-section" aria-labelledby="experience-heading">
+          <div class="section-heading">
+            <p class="eyebrow section-kicker">LINE 01 <span aria-hidden="true">/</span> EXPERIENCE</p>
+          <h2 id="experience-heading" data-resume-label="experience"></h2>
+          </div>
+          <div class="station-list" id="experience-list"></div>
+        </section>
+
+        <section class="resume-section route-section project-route" id="projects-section" aria-labelledby="projects-heading">
+          <div class="section-heading">
+            <p class="eyebrow section-kicker">LINE 02 <span aria-hidden="true">/</span> PROJECTS</p>
+          <h2 id="projects-heading" data-resume-label="projects"></h2>
+          </div>
+          <div class="station-list" id="projects-list"></div>
+        </section>
+
+        <section class="resume-section line-key" aria-labelledby="skills-heading" id="skills-section">
+          <div class="section-heading">
+            <p class="eyebrow section-kicker">THE LINES</p>
+            <h2 id="skills-heading" data-resume-label="skills"></h2>
+            <p class="section-note">Three areas of practice, each on its own line.</p>
+          </div>
+          <div class="skill-lines" id="skills-list"></div>
+        </section>
+
+        <section class="resume-section route-section education-route" id="education-section" aria-labelledby="education-heading">
+          <div class="section-heading">
+            <p class="eyebrow section-kicker">LINE 03 <span aria-hidden="true">/</span> EDUCATION</p>
+          <h2 id="education-heading" data-resume-label="education"></h2>
+          </div>
+          <div class="station-list" id="education-list"></div>
+        </section>
+
+        <section class="resume-section route-section credential-route" id="eligibility-section" aria-labelledby="eligibility-heading">
+          <div class="section-heading">
+            <p class="eyebrow section-kicker">LINE 04 <span aria-hidden="true">/</span> ELIGIBILITY</p>
+          <h2 id="eligibility-heading" data-resume-label="eligibility"></h2>
+          </div>
+          <div class="station-list" id="eligibility-list"></div>
+        </section>
+
+        <section class="resume-section route-section training-route" id="training-section" aria-labelledby="training-heading">
+          <div class="section-heading">
+            <p class="eyebrow section-kicker">LINE 05 <span aria-hidden="true">/</span> TRAINING</p>
+          <h2 id="training-heading" data-resume-label="training"></h2>
+          </div>
+          <div class="station-list" id="training-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer page-shell" id="contact-section">
+      <div>
+        <p class="eyebrow section-kicker">NEXT STOP</p>
+        <a class="footer-email" id="footer-email" href="mailto:carmelo.balsarza@gmail.com">carmelo.balsarza@gmail.com</a>
+        <nav class="profile-links" id="profile-links" aria-label="Profile links"></nav>
+      </div>
+      <p class="footer-note">Made to be read, explored, and printed.</p>
+      <button class="ticket-punch" id="easter-egg" type="button" aria-label="Punch the ticket for a small surprise" title="Punch your ticket">
+        <span aria-hidden="true">✳</span>
+      </button>
+      <p class="easter-message" id="easter-message" role="status" hidden>One small stop for the road. ✳</p>
+    </footer>
+
+    <noscript>
+      <section class="noscript-note">
+        <h1>Resume</h1>
+        <p>JavaScript is needed to display the full resume. Contact: <a href="mailto:carmelo.balsarza@gmail.com">carmelo.balsarza@gmail.com</a>.</p>
+        <p><a href="assets/resume.pdf">PDF resume (add assets/resume.pdf)</a></p>
+      </section>
+    </noscript>
+
+    <script type="application/ld+json" id="person-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Carmelo Marc D. Balsarza",
+        "jobTitle": "Fourth-Year Computer Engineering Student",
+        "description": "Fourth-year Computer Engineering student and academic scholar with training in computer systems, networking, cybersecurity, and web development. Seeking an on-the-job training opportunity beginning January 2027 to apply technical knowledge and contribute to organizational operations.",
+        "email": "mailto:carmelo.balsarza@gmail.com"
+      }
+    </script>
+  </body>
+</html>

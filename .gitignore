@@ -1,0 +1,6 @@
+# Keep the original source document private; the site uses data/resume.js.
+Carmelo_Marc_Balsarza_Resume.docx
+
+# Local output or browser test artifacts.
+.edge-test/
+*.log
