@@ -28,42 +28,72 @@ const affiliation = r.experience.find(x=>x.id==="icpep-vice-president");
 const available = {blog:s.blog.length,stack:r.skills.length,projects:r.projects.length,experience:r.experience.length,certifications:r.training.length,recommendations:s.recommendations.length,affiliations:!!affiliation,github:!!s.github,achievements:highlights.length,contact:!!b.email};
 const sections = s.sections.filter(([id])=>available[id]);
 const labels = Object.fromEntries(s.sections);
-const buttons = id => ({ask:'Ask me anything',typing:'Typing test',game:'Play margin maze',tour:'Take the tour again'}[id]);
+const buttons = id => ({ask:'Ask me anything',typing:'Typing test',game:'Play margin maze',tour:'Take a guided tour'}[id]);
 const tool = (id,label=buttons(id)) => '<button type="button" data-tool="'+id+'">'+label+'</button>';
-document.querySelector("#header").innerHTML = '<div class="mast wrap"><a class="signature" href="'+esc(url(""))+'"><span class="signature-mark" aria-hidden="true">CB</span><span class="signature-copy"><strong>'+esc(s.byline)+'</strong><small>Computer Engineering</small></span></a><nav id="main-nav" aria-label="Main menu">'+link("stack/","Focus")+link("projects/","Work")+link("experience/","About")+link("resume/","Resume")+'</nav><div class="tools">'+tool("ask","Ask <kbd>Ctrl / ⌘ K</kbd>")+'<button id="theme" type="button">Theme</button><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button></div></div>';
+document.querySelector("#header").innerHTML = '<div class="mast wrap"><a class="signature" aria-label="'+esc(b.name)+' homepage" href="'+esc(url(""))+'"><span class="signature-mark" aria-hidden="true">CB</span><span class="signature-copy"><strong>'+esc(s.byline)+'</strong><small>Computer Engineering</small></span></a><nav id="main-nav" aria-label="Main menu">'+link("#stack","Skills")+link("#projects","Work")+link("#experience","About")+link("resume/","Resume")+'</nav><div class="tools">'+link("#contact","Let’s talk ↗","button primary nav-contact")+tool("ask","Ask")+'<button id="theme" type="button">Theme</button><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button></div></div>';
 document.querySelector(".menu-toggle").onclick = event => {
  const open=document.querySelector("#main-nav").classList.toggle("open");
  event.currentTarget.setAttribute("aria-expanded",String(open));
 };
+document.querySelector("#main-nav").addEventListener("click",()=>{
+ document.querySelector("#main-nav").classList.remove("open");
+ document.querySelector(".menu-toggle").setAttribute("aria-expanded","false");
+});
 document.querySelector("#footer").innerHTML='<div class="footer-cta wrap"><div><p class="eyeline">Have a role or project in mind?</p><h2>Let’s build<br>something useful.</h2></div><a class="button primary" href="mailto:'+esc(b.email)+'">Get in touch <span aria-hidden="true">↗</span></a></div><div class="sitefooter wrap"><div>© '+new Date().getFullYear()+' '+esc(b.name)+'</div><div class="foot-links">'+social()+tool("tour")+link("resume/","Resume")+'</div></div>';
+function projectCover(p){
+ const visuals={
+   sumward:'<img class="game-preview" src="'+url("assets/sumward-game.webp")+'" loading="lazy" alt="">',
+   passwordchecker:'<div class="password-demo"><b>•••• •••• ••••</b><span></span><small>Strength check</small></div>',
+   "file-autosorter":'<div class="sort-demo"><code>downloads/</code><code>├─ documents/</code><code>├─ images/</code><code>└─ archives/</code></div>',
+   neonindex:'<div class="index-demo"><span>▱</span><strong>NeonIndex</strong><small>Local project tracker</small></div>'
+ };
+ return '<div class="project-art project-art-'+esc(p.id)+'" aria-hidden="true">'+(visuals[p.id]||art(p.id))+'</div>';
+}
 function projects(full){
- const selected = full ? r.projects : s.featured.map(id=>r.projects.find(x=>x.id===id)).filter(Boolean).slice(0,3);
- const kinds={sumward:"GAME DEVELOPMENT",neonindex:"DESKTOP TOOL","file-autosorter":"AUTOMATION",passwordchecker:"SECURITY TOOL","resume-website":"WEB DEVELOPMENT"};
- return '<div class="cards projects-grid">'+selected.map((p,index)=>'<article class="card project-card" id="'+esc(p.id)+'"><div class="project-art project-art-'+esc(p.id)+'"><span class="art-index">PROJECT / '+String(index+1).padStart(2,"0")+'</span>'+art(p.id)+'</div><div class="project-copy"><span class="kind">'+esc(kinds[p.id]||"PROJECT")+'</span><h3>'+link("projects/#"+p.id,p.title)+'</h3><p>'+esc(full?p.description:s.taglines[p.id]||p.description)+'</p><div class="project-links">'+external(p.repo,"Repository")+external(p.live,"Live site")+'</div></div></article>').join("")+'</div>';
+ const selected=full?r.projects:s.featured.map(id=>r.projects.find(p=>p.id===id)).filter(Boolean);
+ return '<div class="cards projects-grid">'+selected.map(p=>{
+   const title=full?esc(p.title):link("projects/#"+p.id,p.title);
+   const demo=p.id==="sumward"?link("Sumward/","Play Sumward ↗","demo-link"):"";
+   const more=full?'<p>'+esc(p.description)+'</p>':'<details><summary>Project details</summary><p>'+esc(p.description)+'</p></details>';
+   return '<article class="card project-card" id="'+esc(p.id)+'">'+projectCover(p)+'<div class="project-copy"><span class="kind">'+esc(p.technologies.slice(0,2).join(" / "))+'</span><h3>'+title+'</h3><p>'+esc(p.subtitle)+'</p>'+more+(full?'<p class="tech-list">'+esc(p.technologies.join(" · "))+'</p>':'')+'<div class="project-links">'+demo+external(p.repo,"Repository")+external(p.live,"Live site")+'</div></div></article>';
+ }).join("")+'</div>';
 }
 function content(id,full){
  switch(id){
  case "projects":return projects(full);
  case "experience":return '<div class="timeline">'+r.experience.map(x=>item(x.date,x.title,x.organization)).join("")+'</div><div class="stack-row">'+r.skills[0].items.map(chip).join("")+link("stack/","All stack →")+'</div>';
- case "stack":return '<div class="cards">'+r.skills.map(x=>card("",x.name,x.items.join(" · "))).join("")+'</div>';
+ case "stack":return '<div class="cards">'+r.skills.map((x,i)=>card(String(i+1).padStart(2,"0"),x.name,x.items.join(" · "))).join("")+'</div>';
  case "certifications":return '<div class="cards">'+r.training.slice(0,full?undefined:3).map(x=>card(x.date,x.provider,x.title,external(x.verify,"Verify"))).join("")+'</div>';
  case "affiliations":return affiliation?'<div class="chips">'+chip(affiliation.organization)+'</div>':"";
  case "achievements":return '<div class="cards">'+highlights.map(x=>card(x[0],x[1],x.slice(2).join(" · "))).join("")+'</div>';
- case "contact":return '<p>'+mail+'</p><div class="actions"><button data-copy>Copy email</button><a class="button" href="mailto:'+esc(b.email)+'">Open mail app ↗</a><output class="copy-status" aria-live="polite"></output></div>';
+ case "contact":return '<p class="contact-location">'+esc(b.location)+'</p><p>'+mail+'</p><div class="actions"><button data-copy>Copy email</button><a class="button" href="mailto:'+esc(b.email)+'">Open mail app ↗</a><output class="copy-status" aria-live="polite"></output></div>';
  case "github":return '<div id="repos">'+external("https://github.com/"+encodeURIComponent(s.github),"@"+s.github)+'</div>';
  case "blog":return '<div class="cards">'+s.blog.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,full?undefined:3).map(x=>card(monthYear(x.date),x.title,x.excerpt,external(x.url,"Read post"))).join("")+'</div>';
  case "recommendations":return '<div class="cards">'+s.recommendations.map(x=>card(x.name.split(/\s+/).map(w=>w[0]).join(""),x.name+" · "+x.title,x.quote)).join("")+'</div>';
  default:return "";
  }
 }
-const nameParts=b.name.trim().split(/\s+/);
-const heroName='<span aria-hidden="true">'+esc(nameParts[0]||b.name)+'</span><span aria-hidden="true">'+esc(nameParts.slice(1,-1).join(" "))+'</span><span class="name-emphasis" aria-hidden="true">'+esc(nameParts.at(-1)||"")+"."+'</span>';
-const hero='<section class="hero" id="hero"><div class="hero-topline"><span class="eyeline">PORTFOLIO <i>·</i> COMPUTER ENGINEERING</span><span class="availability"><i aria-hidden="true"></i>'+esc(b.availability)+'</span></div><div class="hero-grid"><div class="hero-copy"><p class="role">'+esc(b.role)+'</p><h1 aria-label="'+esc(b.name)+'">'+heroName+'</h1><p class="intro">'+esc(s.intro)+'</p><div class="hero-actions">'+link("projects/","Explore my work","button primary")+link("resume/","View resume","text-link")+'</div><div class="hero-badges">'+s.badges.slice(0,3).map(chip).join("")+'</div></div><figure class="portrait"><div class="portrait-frame"><img src="'+url(s.portrait)+'" width="2031" height="2048" fetchpriority="high" decoding="async" alt="Portrait of '+esc(b.name)+'"></div><figcaption><span>Currently</span><strong>Building a foundation in systems & software</strong></figcaption></figure></div><div class="hero-bottom"><span>Curiosity, craft & continuous learning</span><a href="#projects">Scroll to explore <i aria-hidden="true">↓</i></a></div></section>';
-const marquee='<div class="marquee" aria-label="Areas of study"><div class="marquee-track"><span>Computer systems <i>✳</i> Networking <i>✳</i> Cybersecurity <i>✳</i> Web development <i>✳</i> Computer systems <i>✳</i> Networking <i>✳</i> Cybersecurity <i>✳</i> Web development <i>✳</i></span></div></div>';
-const utility='<div class="utility" id="play"><div><span class="eyeline">A small side project</span><strong>Need a quick break?</strong></div>'+link("Sumward/index.html","Play Sumward ↗","button")+'</div>';
 const main=document.querySelector("main");
 if(page==="home"){
- main.innerHTML=hero+marquee+utility+'<div class="collection">'+sections.map(([id,label],index)=>'<section class="section section-'+esc(id)+'" id="'+id+'"><div class="rowhead"><div class="section-title"><span class="section-number">'+String(index+1).padStart(2,"0")+'</span><h2>'+esc(label)+'</h2></div>'+link(id+'/',id==="contact"?"Get in touch ↗":id==="projects"?"View all projects ↗":"View all "+label.toLowerCase()+" ↗","jump")+'</div>'+content(id,false)+'</section>').join("")+'</div>';
+ const hero=`<section class="profile-hero" id="hero">
+   <figure class="hero-photo"><div class="portrait-frame"><img src="${esc(url(s.portrait))}" alt="Portrait of ${esc(b.name)}" fetchpriority="high"></div></figure>
+   <div class="profile-intro"><p class="eyeline">${esc(b.name)} <span> / </span> ${esc(b.location)}</p>
+   <h1>Computer Engineering<br><em>Student</em></h1>
+   <p>Fourth-year academic scholar at the ${esc(r.education[0].institution)}. ${esc(b.availability)}.</p>
+   <a class="explore" href="#projects"><span aria-hidden="true">↓</span> Explore my work</a></div>
+ </section>`;
+ const focus=r.skills.flatMap(group=>group.items);
+ const strip='<div class="marquee" aria-label="Technical skills"><div class="marquee-track">'+[false,true].map(duplicate=>'<span'+(duplicate?' aria-hidden="true"':'')+'>'+focus.map(skill=>esc(skill)+' <i aria-hidden="true">✳</i> ').join("")+'</span>').join("")+'</div></div>';
+ const sectionContent=(id)=>{
+   if(id==="certifications")return '<div class="credential-list">'+r.training.map(x=>'<details><summary><span>'+esc(x.date)+'</span>'+esc(x.provider)+'</summary><p>'+esc(x.title)+'</p></details>').join("")+'</div>';
+   if(id==="experience")return '<div class="timeline">'+r.experience.map(x=>item(x.date,x.title,x.organization)).join("")+'</div>';
+   return content(id,false);
+ };
+ const collection=sections.map(([id,label])=>{
+   const view=id==="contact"?"Contact details":"View all ↗";
+   return '<section class="section section-'+id+'" id="'+id+'"><div class="rowhead"><h2>'+esc(label)+'</h2>'+link(id+"/",view,"jump")+'</div>'+sectionContent(id)+'</section>';
+ }).join("");
+ main.innerHTML=hero+strip+'<div class="collection">'+collection+'</div>';
 } else if(page==="resume"){
  main.innerHTML=renderResume({r,b,esc,mail,item,external,url});
  document.querySelector("#print-resume").onclick=()=>window.print();

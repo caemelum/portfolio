@@ -9,10 +9,11 @@ window.resumeData = {
     summary:
       "Fourth-year Computer Engineering student and academic scholar with training in computer systems, networking, cybersecurity, and web development. Seeking an on-the-job training opportunity beginning January 2027 to apply technical knowledge and contribute to organizational operations.",
     availability: "Seeking on-the-job training beginning January 2027",
+    location: "Legazpi City, Albay",
     email: "carmelo.balsarza@gmail.com",
     profiles: [],
-    canonicalUrl: "https://caemelum.github.io/YOUR-REPOSITORY/",
-    pdfAvailable: false
+    canonicalUrl: "https://caemelum.github.io/portfolio/",
+    pdfAvailable: true
   },
   sectionLabels: {
     experience: "Experience & Leadership",
@@ -39,32 +40,65 @@ window.resumeData = {
   ],
   projects: [
     {
-      id: "file-autosorter",
-      title: "File AutoSorter",
-      description: "Automated file sorting and organization tool."
+      "id": "passwordchecker",
+      "title": "Pass Checker",
+      "subtitle": "Password Security Analysis Tool",
+      "technologies": [
+        "Python",
+        "Tkinter",
+        "Streamlit",
+        "REST API",
+        "Cybersecurity"
+      ],
+      "description": "Built a password analyzer with strength checks and a generator, using the Have I Been Pwned API (k-anonymity) to detect breached passwords."
     },
     {
-      id: "sumward",
-      title: "Sumward",
-      description:
-        "Designed and built a pixel-art platformer that teaches arithmetic through gameplay, with adaptive difficulty that adjusts to the player's accuracy."
+      "id": "file-autosorter",
+      "title": "AutoSort",
+      "subtitle": "Automated File Organization System",
+      "technologies": [
+        "Python",
+        "CustomTkinter",
+        "Multithreading",
+        "SHA-256",
+        "System Automation"
+      ],
+      "description": "Built a desktop app that automatically sorts downloaded files, with backups, integrity checks, and batch undo, packaged as a Windows executable."
     },
     {
-      id: "neonindex",
-      title: "NeonIndex",
-      description:
-        "Built a localhost-only app that tracks projects and organizes files with preview-before-apply, an undo history, and a recoverable trash, so nothing is permanently deleted."
+      "id": "neonindex",
+      "title": "NeonIndex",
+      "subtitle": "Cyberpunk Project Tracker and File Organizer",
+      "technologies": [
+        "Node.js",
+        "Express",
+        "JavaScript",
+        "File System Automation"
+      ],
+      "description": "Built a localhost-only app that tracks projects and organizes files safely, with preview-before-apply, duplicate detection, and undo."
     },
     {
-      id: "passwordchecker",
-      title: "PasswordChecker",
-      description: "Password checking utility."
+      "id": "sumward",
+      "title": "Sumward",
+      "subtitle": "Pixel-Art Educational Math Platformer",
+      "technologies": [
+        "JavaScript",
+        "HTML5 Canvas",
+        "Web Audio API"
+      ],
+      "description": "Built a pixel-art platformer that teaches arithmetic, with adaptive difficulty based on player accuracy."
     },
     {
-      id: "resume-website",
-      title: "Interactive Resume Website",
-      description:
-        "Designed and deployed an accessible, mobile-first resume site with a plain-text recruiter view, a PDF download, and light and dark modes."
+      "id": "resume-website",
+      "title": "Personal Portfolio Website",
+      "subtitle": "Interactive résumé and portfolio",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "description": "Built a responsive, data-driven portfolio with light and dark themes and interactive features, deployed on GitHub Pages."
     }
   ],
   skills: [
