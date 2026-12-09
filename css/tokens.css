@@ -1,28 +1,32 @@
 :root {
   color-scheme: light dark;
-  --burgundy-light:#7A2E3A; --champagne-dark:#D4B483;
-  --accent-light:var(--burgundy-light); --accent-dark:var(--champagne-dark);
-  --hover-light:#5E222C; --hover-dark:#E3C99B;
-  /* Deep Emerald: uncomment this block to select.
-  --accent-light:#2F5D50; --accent-dark:#8FC4B0;
-  --hover-light:#254b40; --hover-dark:#a4d7c5;
-  */
-  /* Royal Navy: uncomment this block to select.
-  --accent-light:#1F3A5F; --accent-dark:#9DB7D9;
-  --hover-light:#172d4b; --hover-dark:#b4cce9;
-  */
-  --bg:light-dark(#FAF7F2,#0F1115); --surface:light-dark(#FFFDF9,#171A21);
-  --ink:light-dark(#1F1D1B,#ECE8E1); --muted:light-dark(#6B665F,#A19C93);
-  --line:light-dark(#E5DFD3,#2A2E37); --gold:#B08D57;
-  --accent:light-dark(var(--accent-light),var(--accent-dark));
-  --hover:light-dark(var(--hover-light),var(--hover-dark));
-  --success:light-dark(#3F6B52,#8DBFA0); --warning:light-dark(#8A5A12,#D9A441);
-  --error:light-dark(#A03636,#E08A8A);
-  --backdrop:color-mix(in srgb,var(--bg) 76%,transparent);
-  --shadow:color-mix(in srgb,var(--ink) 12%,transparent);
-  --serif:Fraunces,"Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:ui-monospace,Consolas,monospace;
+  --bg: light-dark(#f5eee5, #100c0a);
+  --surface: light-dark(#fff9f0, #1a1411);
+  --surface-raised: light-dark(#eee2d4, #241a16);
+  --ink: light-dark(#2b1b15, #f2e7da);
+  --muted: light-dark(#766157, #b5a391);
+  --line: light-dark(#ddcfc0, #3a2c24);
+  --accent: light-dark(#a63d2b, #f07852);
+  --accent-ink: light-dark(#fff9f0, #23140f);
+  --hover: light-dark(#843021, #ff9a6f);
+  --sand: light-dark(#9a6946, #e0b681);
+  --red: light-dark(#c93424, #ef4a32);
+  --hero-bg: #120d0b;
+  --hero-ink: #f5eadb;
+  --success: light-dark(#3f6b52, #8dbfa0);
+  --warning: light-dark(#8a5a12, #d9a441);
+  --error: light-dark(#a03636, #e08a8a);
+  --backdrop: color-mix(in srgb, var(--bg) 76%, transparent);
+  --shadow: color-mix(in srgb, var(--ink) 13%, transparent);
+  --serif: Fraunces, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+@font-face {
+  font-family: Fraunces;
+  src: url(../assets/fonts/fraunces.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 500;
+}

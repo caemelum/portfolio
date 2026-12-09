@@ -25,20 +25,21 @@ const icons = {
 const art = id => '<svg class="art" aria-hidden="true" viewBox="0 0 120 56" fill="none" stroke="currentColor" stroke-width="1.4">'+(icons[id] || '<path d="m44 16-14 12 14 12m32-24 14 12-14 12m-11-28-9 32"/>')+'</svg>';
 const highlights = [...r.eligibility.map(x=>[x.date,x.title,x.issuer,x.detail]),...r.education.filter(x=>x.distinction || /Honors/.test(x.qualification)).map(x=>[x.date,x.institution,x.distinction || x.qualification])];
 const affiliation = r.experience.find(x=>x.id==="icpep-vice-president");
-const available = {blog:s.blog.length,projects:r.projects.length,experience:r.experience.length,certifications:r.training.length,recommendations:s.recommendations.length,affiliations:!!affiliation,github:!!s.github,achievements:highlights.length,contact:!!b.email};
+const available = {blog:s.blog.length,stack:r.skills.length,projects:r.projects.length,experience:r.experience.length,certifications:r.training.length,recommendations:s.recommendations.length,affiliations:!!affiliation,github:!!s.github,achievements:highlights.length,contact:!!b.email};
 const sections = s.sections.filter(([id])=>available[id]);
 const labels = Object.fromEntries(s.sections);
 const buttons = id => ({ask:'Ask me anything',typing:'Typing test',game:'Play margin maze',tour:'Take the tour again'}[id]);
 const tool = (id,label=buttons(id)) => '<button type="button" data-tool="'+id+'">'+label+'</button>';
-document.querySelector("#header").innerHTML = '<div class="mast wrap">'+link("",s.byline,"signature")+'<nav id="main-nav" aria-label="Main menu">'+link("projects/","Projects")+link("experience/","Experience")+link("resume/","Plain resume")+'</nav><div class="tools">'+tool("ask","Ask <kbd>⌘/Ctrl K</kbd>")+'<button id="theme" type="button">Theme</button><button class="menu-toggle" aria-controls="main-nav" aria-expanded="false">Menu</button></div></div>';
+document.querySelector("#header").innerHTML = '<div class="mast wrap"><a class="signature" href="'+esc(url(""))+'"><span class="signature-mark" aria-hidden="true">CB</span><span class="signature-copy"><strong>'+esc(s.byline)+'</strong><small>Computer Engineering</small></span></a><nav id="main-nav" aria-label="Main menu">'+link("stack/","Focus")+link("projects/","Work")+link("experience/","About")+link("resume/","Resume")+'</nav><div class="tools">'+tool("ask","Ask <kbd>Ctrl / ⌘ K</kbd>")+'<button id="theme" type="button">Theme</button><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button></div></div>';
 document.querySelector(".menu-toggle").onclick = event => {
  const open=document.querySelector("#main-nav").classList.toggle("open");
  event.currentTarget.setAttribute("aria-expanded",String(open));
 };
-document.querySelector("#footer").innerHTML='<div class="sitefooter wrap"><div>© '+new Date().getFullYear()+' '+esc(b.name)+'</div><div class="foot-links">'+social()+tool("tour")+link("resume/","Plain resume")+'</div></div>';
+document.querySelector("#footer").innerHTML='<div class="footer-cta wrap"><div><p class="eyeline">Have a role or project in mind?</p><h2>Let’s build<br>something useful.</h2></div><a class="button primary" href="mailto:'+esc(b.email)+'">Get in touch <span aria-hidden="true">↗</span></a></div><div class="sitefooter wrap"><div>© '+new Date().getFullYear()+' '+esc(b.name)+'</div><div class="foot-links">'+social()+tool("tour")+link("resume/","Resume")+'</div></div>';
 function projects(full){
  const selected = full ? r.projects : s.featured.map(id=>r.projects.find(x=>x.id===id)).filter(Boolean).slice(0,3);
- return '<div class="cards">'+selected.map(p=>'<article class="card" id="'+esc(p.id)+'">'+art(p.id)+'<h3>'+link("projects/#"+p.id,p.title)+'</h3><p>'+esc(full?p.description:s.taglines[p.id]||p.description)+'</p>'+external(p.repo,"Repository")+external(p.live,"Live site")+'</article>').join("")+'</div>';
+ const kinds={sumward:"GAME DEVELOPMENT",neonindex:"DESKTOP TOOL","file-autosorter":"AUTOMATION",passwordchecker:"SECURITY TOOL","resume-website":"WEB DEVELOPMENT"};
+ return '<div class="cards projects-grid">'+selected.map((p,index)=>'<article class="card project-card" id="'+esc(p.id)+'"><div class="project-art project-art-'+esc(p.id)+'"><span class="art-index">PROJECT / '+String(index+1).padStart(2,"0")+'</span>'+art(p.id)+'</div><div class="project-copy"><span class="kind">'+esc(kinds[p.id]||"PROJECT")+'</span><h3>'+link("projects/#"+p.id,p.title)+'</h3><p>'+esc(full?p.description:s.taglines[p.id]||p.description)+'</p><div class="project-links">'+external(p.repo,"Repository")+external(p.live,"Live site")+'</div></div></article>').join("")+'</div>';
 }
 function content(id,full){
  switch(id){
@@ -55,18 +56,22 @@ function content(id,full){
  default:return "";
  }
 }
-const hero='<section class="hero" id="hero"><div class="hero-copy"><p class="role">'+esc(b.role)+'</p><h1>'+esc(b.name)+'</h1><p class="intro">'+esc(s.intro)+'</p><p class="sub">'+esc(b.availability)+'.</p><div class="chips">'+s.badges.slice(0,3).map(chip).join("")+'</div><div class="actions">'+link("resume/","Read resume","button primary")+mail+social()+'</div></div><figure class="portrait"><div class="mat"><img src="'+url(s.portrait)+'" width="288" height="288" alt="'+esc(b.name)+'"></div></figure></section>';
-const utility='<div class="utility" id="play"><span>Interactive desk</span>'+link("Sumward/index.html","Play Sumward","button primary")+'</div>';
+const nameParts=b.name.trim().split(/\s+/);
+const heroName='<span aria-hidden="true">'+esc(nameParts[0]||b.name)+'</span><span aria-hidden="true">'+esc(nameParts.slice(1,-1).join(" "))+'</span><span class="name-emphasis" aria-hidden="true">'+esc(nameParts.at(-1)||"")+"."+'</span>';
+const hero='<section class="hero" id="hero"><div class="hero-topline"><span class="eyeline">PORTFOLIO <i>·</i> COMPUTER ENGINEERING</span><span class="availability"><i aria-hidden="true"></i>'+esc(b.availability)+'</span></div><div class="hero-grid"><div class="hero-copy"><p class="role">'+esc(b.role)+'</p><h1 aria-label="'+esc(b.name)+'">'+heroName+'</h1><p class="intro">'+esc(s.intro)+'</p><div class="hero-actions">'+link("projects/","Explore my work","button primary")+link("resume/","View resume","text-link")+'</div><div class="hero-badges">'+s.badges.slice(0,3).map(chip).join("")+'</div></div><figure class="portrait"><div class="portrait-frame"><img src="'+url(s.portrait)+'" width="2031" height="2048" fetchpriority="high" decoding="async" alt="Portrait of '+esc(b.name)+'"></div><figcaption><span>Currently</span><strong>Building a foundation in systems & software</strong></figcaption></figure></div><div class="hero-bottom"><span>Curiosity, craft & continuous learning</span><a href="#projects">Scroll to explore <i aria-hidden="true">↓</i></a></div></section>';
+const marquee='<div class="marquee" aria-label="Areas of study"><div class="marquee-track"><span>Computer systems <i>✳</i> Networking <i>✳</i> Cybersecurity <i>✳</i> Web development <i>✳</i> Computer systems <i>✳</i> Networking <i>✳</i> Cybersecurity <i>✳</i> Web development <i>✳</i></span></div></div>';
+const utility='<div class="utility" id="play"><div><span class="eyeline">A small side project</span><strong>Need a quick break?</strong></div>'+link("Sumward/index.html","Play Sumward ↗","button")+'</div>';
 const main=document.querySelector("main");
 if(page==="home"){
- main.innerHTML=hero+utility+'<div class="collection">'+sections.map(([id,label])=>'<section class="section" id="'+id+'"><div class="rowhead"><h2>'+label+'</h2>'+link(id+'/',id==="contact"?"Contact details →":"All "+label+" →","jump")+'</div>'+content(id,false)+'</section>').join("")+'</div>';
+ main.innerHTML=hero+marquee+utility+'<div class="collection">'+sections.map(([id,label],index)=>'<section class="section section-'+esc(id)+'" id="'+id+'"><div class="rowhead"><div class="section-title"><span class="section-number">'+String(index+1).padStart(2,"0")+'</span><h2>'+esc(label)+'</h2></div>'+link(id+'/',id==="contact"?"Get in touch ↗":id==="projects"?"View all projects ↗":"View all "+label.toLowerCase()+" ↗","jump")+'</div>'+content(id,false)+'</section>').join("")+'</div>';
 } else if(page==="resume"){
  main.innerHTML=renderResume({r,b,esc,mail,item,external,url});
  document.querySelector("#print-resume").onclick=()=>window.print();
 } else if(page==="404"){
  main.innerHTML='<div class="page-body"><p class="eyeline">404</p><h1>Page unavailable</h1>'+link("","Return to the homepage →")+'</div>';
 } else {
- main.innerHTML='<div class="page-body">'+link("","← Home")+'<h1>'+esc(s.extraPages[page]||labels[page])+'</h1>'+content(page,true)+'</div>';
+ const pageTitle=s.extraPages[page]||labels[page]||"Portfolio";
+ main.innerHTML='<div class="page-body">'+link("","← Overview","back-link")+'<header class="page-heading"><p class="eyeline">PORTFOLIO / '+esc(pageTitle.toUpperCase())+'</p><h1>'+esc(pageTitle)+'</h1></header>'+content(page,true)+'</div>';
 }
 document.addEventListener("click",async e=>{
  const btn=e.target.closest("[data-copy]"); if(!btn)return;

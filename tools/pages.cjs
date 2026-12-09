@@ -11,7 +11,7 @@ const titles={home:r.basics.name,...Object.fromEntries(s.sections),...s.extraPag
 const requested=process.argv.slice(2);
 const base=r.basics.canonicalUrl.replace(/\/?$/,"/");
 const tokens=fs.readFileSync("css/tokens.css","utf8");
-const [,light,dark]=tokens.match(/--bg:light-dark\((#[\da-f]+),(#[\da-f]+)\)/i);
+const [,light,dark]=tokens.match(/--bg:\s*light-dark\(\s*(#[\da-f]+)\s*,\s*(#[\da-f]+)\s*\)/i);
 function publicUrl(page){return page==="home"?base:new URL(page==="404"?"404.html":page+"/",base).href;}
 function metadata(page,title){
  const description=page==="home"?s.intro:(titles[page]+" for "+r.basics.name+". "+r.basics.role+".");

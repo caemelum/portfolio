@@ -23,7 +23,7 @@ Project records can include `repo` and `live` URLs. Training records can include
 
 Keep the existing record IDs when editing. Project IDs link the three featured cards to individual entries on the projects page. To select a different project, change `featured` and its optional `taglines` entry. Affiliation uses the existing ICpEP-SE leadership record. Achievements use the eligibility record and education distinctions.
 
-The shipped portrait is an 8.7 KB WebP made from the supplied photo. For directional photos, put your images under `assets/profile/` and set `portfolio.portraits` to an object with `center`, `left`, `right`, `up`, and `down` paths. The single-photo layout uses a slight tilt on a fine pointer. Both effects respect reduced motion.
+The portfolio portrait is stored at `assets/portrait.jpg` and selected in `data/site.js`. For directional photos, put your images under `assets/profile/` and set `portfolio.portraits` to an object with `center`, `left`, `right`, `up`, and `down` paths. The shared palette and Arik inspired layout are defined in `css/tokens.css` and `css/styles.css`.
 
 ## Add or remove a section
 
