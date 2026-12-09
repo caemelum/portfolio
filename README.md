@@ -11,7 +11,7 @@ From the repository folder, run `python -m http.server 8876 --bind 127.0.0.1` an
 | File | Contents |
 | --- | --- |
 | `data/resume.js` | Name, role, summary, email, canonical URL, profile links, experience, projects, skills, education, eligibility and certificates |
-| `data/site.js` | Editorial intro, badges, portrait paths, featured project IDs, short project descriptions, optional collections, and section order |
+| `data/site.js` | Editorial intro, portrait paths, featured project IDs, optional collections, and section order |
 | `js/site.js` | Shared masthead, footer, homepage teasers and full-page lists |
 | `js/resume.js` | The complete text resume |
 | `css/tokens.css` | Shared palette, type, spacing, layout, and motion tokens |
@@ -20,11 +20,11 @@ From the repository folder, run `python -m http.server 8876 --bind 127.0.0.1` an
 | `js/interactions.js`, `js/play.js` | Ask, typing, maze, portrait gaze and tour |
 | `tools/pages.cjs` | Optional editor utility to refresh checked-in HTML metadata, page folders, robots.txt and sitemap.xml |
 
-Project records can include `repo` and `live` URLs. Training records can include `verify`. Profile links are records with `label` and `url`. Use public links you want recruiters to visit. The displayed years, study history, and credentials come from the resume. Keep the original Word document out of Git. Supply a public PDF with private contact details removed.
+Project records can include `repo` and `live` URLs. Training records can include `verify`. Profile links are records with `label` and `url`. Use public links you want recruiters to visit. The displayed years, study history, and credentials come from the resume. Keep the original Word document out of Git. Refresh the public PDF from the print view after editing résumé data.
 
-Keep the existing record IDs when editing. Project IDs link the three featured cards to individual entries on the projects page. To select a different project, change `featured` and its optional `taglines` entry. Affiliation uses the existing ICpEP-SE leadership record. Achievements use the eligibility record and education distinctions.
+Keep the existing record IDs when editing. Project IDs link the featured cards to individual entries on the projects page. To select a different project, change `featured` in `data/site.js`. Affiliation uses the existing ICpEP-SE leadership record. Achievements use the eligibility record and education distinctions.
 
-The portfolio portrait is stored at `assets/portrait.jpg` and selected in `data/site.js`. For directional photos, put your images under `assets/profile/` and set `portfolio.portraits` to an object with `center`, `left`, `right`, `up`, and `down` paths. The shared palette and reference-inspired layout are defined in `css/tokens.css` and `css/styles.css`.
+The portfolio portrait is stored at `assets/portrait-hero.webp` and selected in `data/site.js`. For directional photos, put your images under `assets/profile/` and set `portfolio.portraits` to an object with `center`, `left`, `right`, `up`, and `down` paths. The shared palette and reference-inspired layout are defined in `css/tokens.css` and `css/styles.css`.
 
 ## Add or remove a section
 
@@ -40,12 +40,10 @@ For a new kind of section, add its slug and label to `sections`, add its availab
 
 Edit `css/tokens.css` to change the warm charcoal, ivory, gold, and red palette or the alternate warm light palette. The dark theme is the default; the visitor’s selection is saved locally. Reduced motion suppresses the entrance effect, marquee, and photo movement.
 
-Ask opens with Ctrl/Cmd+K. The typing test opens with Ctrl/Cmd+J or T. Tab restarts an active or finished test from the typing field, and Shift+Tab moves backward. The maze opens with G and supports WASD, arrow keys, and touch buttons. Escape closes any dialog. The four-step tour remembers dismissal or completion on the device. Replay it from the footer. Shortcut handlers ignore editable fields.
+Ask opens with Ctrl/Cmd+K. The typing test opens with Ctrl/Cmd+J or T. Tab restarts an active or finished test from the typing field, and Shift+Tab moves backward. The maze opens with G and supports WASD, arrow keys, and touch buttons. Escape closes any dialog. Start the four-step tour from the footer or by opening the homepage with `?tour=1`. Shortcut handlers ignore editable fields.
 
 ## Inputs that have not been supplied
 
-- [ADD: canonical site URL] — replace `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/` in `data/resume.js`.
-- [ADD: resume PDF] — add `assets/resume.pdf` and set `basics.pdfAvailable` to true.
 - [ADD: public profile URLs] and [ADD: GitHub handle] — optional.
 - [ADD: project live or repository URLs] and [ADD: certificate verification URLs] — optional.
 

@@ -63,15 +63,14 @@ handlers.set("game",(title,body)=>{
  return ()=>{dialog.removeEventListener("keydown",key);document.removeEventListener("visibilitychange",visibility);};
 });
 const home=document.body.dataset.page==="home";
-const tourKey="cmb.editorial.tour.v1";
 handlers.set("tour",(title,body)=>{
  if(!home){location.assign(url("?tour=1"));return;}
  const placementThreshold=Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tour-placement-threshold"));
  const steps=[
    ["#hero h1","Profile","Your starting point for my work, studies, and contact details."],
    [".collection .rowhead","Section directory","Follow an “All” link for the complete collection."],
-   ["#play","Interactive desk","Play Sumward, my arithmetic platformer. Press Enter on its title screen to start."],
-   ["button[data-tool=ask]","Ask me anything","Ask about projects or skills, or jump straight to a page."]
+   ["#sumward","Sumward","Play Sumward, my arithmetic platformer. Press Enter on its title screen to start."],
+   [".nav-contact","Get in touch","Use this link to find my email and contact details."]
  ];
  let step=0,highlight;
  dialog.classList.add("tour-panel");
@@ -88,10 +87,7 @@ handlers.set("tour",(title,body)=>{
    const next=body.querySelector("#tour-next");next.textContent=step===steps.length-1?"Finish":"Next";next.onclick=()=>{if(++step===steps.length)close();else display(true);};next.focus({preventScroll:true});
  }
  display(false);
- return ()=>{highlight?.classList.remove("spotlight");dialog.classList.remove("tour-above");try{localStorage.setItem(tourKey,"done");}catch{}};
+ return ()=>{highlight?.classList.remove("spotlight");dialog.classList.remove("tour-above");};
 });
-if(home){
- let seen=false;try{seen=localStorage.getItem(tourKey)==="done";}catch{}
- if(!seen || new URLSearchParams(location.search).has("tour"))show("tour",document.querySelector("#hero .primary"));
-}
+if(home && new URLSearchParams(location.search).has("tour"))show("tour",document.querySelector("#hero a"));
 })();

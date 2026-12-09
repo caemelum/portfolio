@@ -37,7 +37,7 @@
      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
        if(entry.isIntersecting){observer.unobserve(entry.target);reveal(entry.target);}
      }),{threshold});
-     document.querySelectorAll(".hero-topline,.hero-grid,.hero-bottom,.collection .section,.page-heading,.page-body .card,.footer-cta").forEach(element=>{
+     document.querySelectorAll(".profile-intro,.collection .section,.page-heading,.page-body .card,.footer-cta").forEach(element=>{
        if(element.getBoundingClientRect().top<innerHeight*start)reveal(element);
        else observer.observe(element);
      });
