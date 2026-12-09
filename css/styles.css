@@ -87,14 +87,15 @@ h1 { max-width: var(--hero-title-measure); font-size: var(--text-display); line-
 .eyeline { font: var(--text-xs)/var(--line-body) var(--font-mono); letter-spacing: var(--tracking-metadata); text-transform: uppercase; }
 .chip { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); font: var(--text-xs)/var(--line-body) var(--font-mono); }
 .profile-hero { isolation: isolate; position: relative; display: grid; justify-items: center; text-align: center; padding: clamp(1rem,3vw,2.75rem) 0 clamp(3rem,7vw,6rem); }
-.hero-photo { width: min(100%, 31rem); perspective: 60rem; }
+.hero-photo { position: relative; width: min(100%, 31rem); perspective: 60rem; }
+.hero-photo::before { content: ""; position: absolute; inset: -6% 0; pointer-events: none; background: radial-gradient(ellipse closest-side at 53% 50%, var(--portrait-glow), transparent); }
 .portrait-frame { height: clamp(16rem,36vh,25rem); transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform var(--duration-base) var(--ease-standard); }
-.portrait-frame img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) sepia(.24) brightness(1.18); mask-image: linear-gradient(#000 55%, transparent 100%); }
+.portrait-frame img { width: 100%; height: 100%; object-fit: contain; mask-image: linear-gradient(#000 65%, transparent 100%); }
 .profile-intro { position: relative; margin-top: -2rem; }
 .profile-intro .eyeline { color: var(--muted); font-size: clamp(.72rem, 1vw, .86rem); }
 .profile-intro .eyeline span { padding-inline: .4em; }
 .profile-intro h1 { max-width: none; margin: .55rem auto 1.3rem; font-size: clamp(2.35rem,7.8vw,7.7rem); line-height: .97; font-weight: 400; letter-spacing: -.065em; }
-.profile-intro h1 em { font-family: var(--font-display); font-weight: 500; letter-spacing: -.075em; }
+.profile-intro h1 em { color: var(--accent); font-family: var(--font-display); font-weight: 500; letter-spacing: -.075em; }
 .profile-intro p:not(.eyeline) { max-width: 32rem; margin-inline: auto; color: var(--muted); text-wrap: pretty; }
 .explore { display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.5rem; text-transform: uppercase; letter-spacing: .09em; text-decoration: none; font: .77rem var(--font-mono); }
 .explore span { display: grid; place-items: center; width: 2.55rem; height: 2.55rem; border: 1px solid var(--line); border-radius: 50%; transition: transform .2s ease; }
