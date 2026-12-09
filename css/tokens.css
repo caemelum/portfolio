@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light dark;
+  --burgundy-light:#7A2E3A; --champagne-dark:#D4B483;
+  --accent-light:var(--burgundy-light); --accent-dark:var(--champagne-dark);
+  --hover-light:#5E222C; --hover-dark:#E3C99B;
+  /* Deep Emerald: uncomment this block to select.
+  --accent-light:#2F5D50; --accent-dark:#8FC4B0;
+  --hover-light:#254b40; --hover-dark:#a4d7c5;
+  */
+  /* Royal Navy: uncomment this block to select.
+  --accent-light:#1F3A5F; --accent-dark:#9DB7D9;
+  --hover-light:#172d4b; --hover-dark:#b4cce9;
+  */
+  --bg:light-dark(#FAF7F2,#0F1115); --surface:light-dark(#FFFDF9,#171A21);
+  --ink:light-dark(#1F1D1B,#ECE8E1); --muted:light-dark(#6B665F,#A19C93);
+  --line:light-dark(#E5DFD3,#2A2E37); --gold:#B08D57;
+  --accent:light-dark(var(--accent-light),var(--accent-dark));
+  --hover:light-dark(var(--hover-light),var(--hover-dark));
+  --success:light-dark(#3F6B52,#8DBFA0); --warning:light-dark(#8A5A12,#D9A441);
+  --error:light-dark(#A03636,#E08A8A);
+  --backdrop:color-mix(in srgb,var(--bg) 76%,transparent);
+  --shadow:color-mix(in srgb,var(--ink) 12%,transparent);
+  --serif:Fraunces,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,Consolas,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
