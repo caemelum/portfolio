@@ -13,14 +13,23 @@ function show(name,trigger=document.activeElement){
  previous=trigger;
  dialog.dataset.tool=name;
  dialog.innerHTML='<div class="dialog-top"><h2 id="dialog-title"></h2><button aria-label="Close dialog" id="dialog-close">Close</button></div><div id="dialog-body"></div>';
- id("dialog-close").onclick=()=>dialog.close();
+ id("dialog-close").onclick=close;
  dialog.showModal();
  cleanup=handlers.get(name)(id("dialog-title"),id("dialog-body"));
 }
-dialog.addEventListener("close",()=>{
+function close(){
+ dialog.close();
  cleanup?.();cleanup=null;
  dialog.classList.remove("tour-panel");dialog.removeAttribute("style");
  if(previous?.isConnected)previous.focus({preventScroll:true});
+}
+dialog.addEventListener("cancel",event=>{event.preventDefault();close();});
+dialog.addEventListener("keydown",e=>{
+ if(e.key!=="Tab" || e.defaultPrevented)return;
+ const controls=Array.from(dialog.querySelectorAll("button:not(:disabled),a[href],input,textarea,summary")).filter(el=>el.checkVisibility());
+ const first=controls[0],last=controls.at(-1);
+ if(e.shiftKey && document.activeElement===first){e.preventDefault();last?.focus();}
+ if(!e.shiftKey && document.activeElement===last){e.preventDefault();first?.focus();}
 });
 document.addEventListener("click",event=>{
  const btn=event.target.closest("button[data-tool]");if(btn)show(btn.dataset.tool,btn);
@@ -40,6 +49,10 @@ handlers.set("ask",(title,body)=>{
    const a=document.createElement("a");a.href=url(path);a.textContent=label+" →";container.append(a);
  }
  nav.forEach(([slug,label])=>destination(body.querySelector(".directory"),slug?slug+"/":"",label));
+ const homeSections=document.createElement("details");
+ homeSections.innerHTML='<summary>Jump to a homepage section</summary><nav class="directory"></nav>';
+ sections.forEach(([slug,label])=>destination(homeSections.querySelector("nav"),"#"+slug,label));
+ body.append(homeSections);
  const ask=query=>{
    const q=query.toLowerCase().trim(),answer=id("answer");
    answer.replaceChildren();
@@ -49,6 +62,7 @@ handlers.set("ask",(title,body)=>{
    if(project){p.textContent=project.description;destination(answer,"projects/#"+project.id,project.title);return;}
    if(/contact|email|reach/.test(q))route=["contact","get in touch"];
    if(/skills|languages|technolog/.test(q))route=["stack","stack"];
+   if(/certificat|certificate/.test(q))route=["certifications","certifications"];
    if(/education|degree|school/.test(q)){p.textContent=r.education.map(x=>x.institution+" · "+x.qualification).join(" • ");destination(answer,"resume/","Education on the resume");return;}
    if(route){
      const replies={projects:r.projects.map(x=>x.title).join(" · "),experience:r.experience.map(x=>x.title).join(" · "),stack:r.skills.flatMap(x=>x.items).join(" · "),contact:b.email,certifications:r.training.map(x=>x.provider).join(" · ")};
@@ -86,5 +100,5 @@ handlers.set("typing",(title,body)=>{
  input.onkeydown=e=>{if(e.key==="Tab" && !e.shiftKey && (start||input.readOnly)){e.preventDefault();reset();}};
  id("restart").onclick=reset;reset();return ()=>clearInterval(timer);
 });
-window.desk={handlers,show,dialog};
+window.desk={handlers,show,close,dialog};
 })();

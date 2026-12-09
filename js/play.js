@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const {handlers,show,dialog}=window.desk;
+const {handlers,show,close,dialog}=window.desk;
 const {s,url}=portfolioUI;
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const fine=matchMedia("(hover:hover) and (pointer:fine)");
@@ -30,8 +30,6 @@ handlers.set("game",(title,body)=>{
  const targets=[[6,4],[0,2],[6,0]];
  const moves={Up:[0,-1],Down:[0,1],Left:[-1,0],Right:[1,0]};
  let x=0,y=0,collected=0;
- const colors=getComputedStyle(document.documentElement);
- const ink=k=>{ctx.fillStyle=colors.getPropertyValue("--"+k);};
  // Resolve light-dark() in the browser's active color scheme before drawing.
  const swatch=document.createElement("span");swatch.hidden=true;body.append(swatch);
  function color(key){swatch.style.color="var(--"+key+")";return getComputedStyle(swatch).color;}
@@ -81,14 +79,14 @@ handlers.set("tour",(title,body)=>{
    dialog.classList.toggle("tour-above",!!bounds && bounds.top>innerHeight*.52);
    title.textContent=heading;body.innerHTML='<p></p><div class="actions"><button id="tour-skip">Skip tour</button><button class="primary" id="tour-next"></button><small></small></div>';
    body.querySelector("p").textContent=copy;body.querySelector("small").textContent=(step+1)+" of "+steps.length;
-   body.querySelector("#tour-skip").onclick=()=>dialog.close();
-   const next=body.querySelector("#tour-next");next.textContent=step===steps.length-1?"Finish":"Next";next.onclick=()=>{if(++step===steps.length)dialog.close();else display(true);};next.focus({preventScroll:true});
+   body.querySelector("#tour-skip").onclick=close;
+   const next=body.querySelector("#tour-next");next.textContent=step===steps.length-1?"Finish":"Next";next.onclick=()=>{if(++step===steps.length)close();else display(true);};next.focus({preventScroll:true});
  }
  display(false);
  return ()=>{highlight?.classList.remove("spotlight");dialog.classList.remove("tour-above");try{localStorage.setItem(tourKey,"done");}catch{}};
 });
 if(home){
  let seen=false;try{seen=localStorage.getItem(tourKey)==="done";}catch{}
- if(!seen || new URLSearchParams(location.search).has("tour"))show("tour",document.querySelector("button[data-tool=tour]"));
+ if(!seen || new URLSearchParams(location.search).has("tour"))show("tour",document.querySelector("#hero .primary"));
 }
 })();

@@ -10,6 +10,11 @@ const external = (href,title) => /^https?:\/\//i.test(href || "") ? '<a href="'+
 const social = () => b.profiles.map(p=>external(p.url,p.label)).join(" ");
 const mail = '<a href="mailto:'+esc(b.email)+'">'+esc(b.email)+'</a>';
 const chip = text => '<span class="chip">'+esc(text)+'</span>';
+function monthYear(date) {
+ const match=/^(\d{4})-(0[1-9]|1[0-2])(?:-|$)/.exec(date);
+ if(!match)return date;
+ return new Intl.DateTimeFormat("en",{month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(Number(match[1]),Number(match[2])-1)));
+}
 const item = (date,title,...details) => '<article class="item"><span class="year">'+esc(date)+'</span><div><h3>'+esc(title)+'</h3>'+details.filter(Boolean).map(d=>'<p>'+esc(d)+'</p>').join("")+'</div></article>';
 const card = (kind,title,body,extra="") => '<article class="card"><span class="kind">'+esc(kind)+'</span><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p>'+extra+'</article>';
 const icons = {
@@ -25,7 +30,6 @@ const sections = s.sections.filter(([id])=>available[id]);
 const labels = Object.fromEntries(s.sections);
 const buttons = id => ({ask:'Ask me anything',typing:'Typing test',game:'Play margin maze',tour:'Take the tour again'}[id]);
 const tool = (id,label=buttons(id)) => '<button type="button" data-tool="'+id+'">'+label+'</button>';
-const sectionLinks = sections.map(([id,label])=>link(id+'/',label)).join("");
 document.querySelector("#header").innerHTML = '<div class="mast wrap">'+link("",s.byline,"signature")+'<nav id="main-nav" aria-label="Main menu">'+link("projects/","Projects")+link("experience/","Experience")+link("resume/","Plain resume")+'</nav><div class="tools">'+tool("ask","Ask <kbd>⌘/Ctrl K</kbd>")+'<button id="theme" type="button">Theme</button><button class="menu-toggle" aria-controls="main-nav" aria-expanded="false">Menu</button></div></div>';
 document.querySelector(".menu-toggle").onclick = event => {
  const open=document.querySelector("#main-nav").classList.toggle("open");
@@ -46,7 +50,7 @@ function content(id,full){
  case "achievements":return '<div class="cards">'+highlights.map(x=>card(x[0],x[1],x.slice(2).join(" · "))).join("")+'</div>';
  case "contact":return '<p>'+mail+'</p><div class="actions"><button data-copy>Copy email</button><a class="button" href="mailto:'+esc(b.email)+'">Open mail app ↗</a><output class="copy-status" aria-live="polite"></output></div>';
  case "github":return '<div id="repos">'+external("https://github.com/"+encodeURIComponent(s.github),"@"+s.github)+'</div>';
- case "blog":return '<div class="cards">'+s.blog.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,full?undefined:3).map(x=>card(x.date,x.title,x.excerpt,external(x.url,"Read post"))).join("")+'</div>';
+ case "blog":return '<div class="cards">'+s.blog.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,full?undefined:3).map(x=>card(monthYear(x.date),x.title,x.excerpt,external(x.url,"Read post"))).join("")+'</div>';
  case "recommendations":return '<div class="cards">'+s.recommendations.map(x=>card(x.name.split(/\s+/).map(w=>w[0]).join(""),x.name+" · "+x.title,x.quote)).join("")+'</div>';
  default:return "";
  }
@@ -70,5 +74,5 @@ document.addEventListener("click",async e=>{
  try{await navigator.clipboard.writeText(b.email);status.textContent="Copied!";}
  catch{status.textContent="Select the email address above to copy it.";}
 });
-window.portfolioUI={r,s,b,root,url,sections,labels,sectionLinks};
+window.portfolioUI={r,s,b,root,url,sections,labels};
 })();

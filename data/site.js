@@ -1,6 +1,6 @@
 window.portfolio = {
   byline: "Carmelo Balsarza",
-  portrait: "assets/portrait.png",
+  portrait: "assets/portrait.webp",
   // When all five are available, set this to {center, left, right, up, down} with site-relative image paths.
   portraits: null,
   intro: "Computer Engineering student and academic scholar with training in computer systems, networking, cybersecurity, and web development.",

@@ -1,61 +1,68 @@
-# Career Map Resume
+# Carmelo Balsarza’s portfolio
 
-A static, mobile-first resume site with an interactive career-map presentation and a clean plain-resume view. It uses plain HTML, CSS, and vanilla JavaScript. There is no build step, framework, backend, analytics, tracker, or third-party script.
+The editorial redesign lives on the `redesign` branch. The site serves directly from the repository using plain HTML, CSS, and JavaScript. Fraunces is self-hosted under the license in `assets/fonts/OFL.txt`.
 
-## Edit resume content
+## Local preview
 
-Edit [`data/resume.js`](data/resume.js). The file contains the name, role, summary, email, section labels, experience, projects, skills, education, eligibility, and training. The page layout and rendering are in `index.html`, `css/styles.css`, and `js/app.js`.
+From the repository folder, run `python -m http.server 8876 --bind 127.0.0.1` and open <http://127.0.0.1:8876/>. Stop that server with Ctrl+C. You can open a full page directly, for example <http://127.0.0.1:8876/projects/>.
 
-- Keep personal facts and dates exact. Phone number and home address from the original document are intentionally excluded.
-- Add profile links to `basics.profiles` as `{ label, url }` records only when you have URLs you want published; the current source resume does not include any.
-- Add your PDF as `assets/resume.pdf`, then set `basics.pdfAvailable` to `true` in `data/resume.js`. Until then the download control remains disabled and identifies the missing file.
-- Change the canonical URL in `basics.canonicalUrl` and in the static canonical/Open Graph/Twitter URL values in `index.html` before publishing. This project uses a URL placeholder until the GitHub repository name and account are known.
-- The Open Graph preview image is `assets/og-preview.png` (1200 × 630). Replace it if you redesign the brand or identity shown in the preview.
+## Edit content
 
-## Change colors
+| File | Contents |
+| --- | --- |
+| `data/resume.js` | Name, role, summary, email, canonical URL, profile links, experience, projects, skills, education, eligibility and certificates |
+| `data/site.js` | Editorial intro, badges, portrait paths, featured project IDs, short project descriptions, optional collections, and section order |
+| `js/site.js` | Shared masthead, footer, homepage teasers and full-page lists |
+| `js/resume.js` | The complete text resume |
+| `css/tokens.css` | Palette and type families |
+| `css/styles.css` | Layout, interactive controls, mobile navigation, motion and print |
+| `js/interactions.js`, `js/play.js` | Ask, typing, maze, portrait gaze and tour |
+| `tools/pages.cjs` | Optional editor utility to refresh checked-in HTML metadata, page folders, robots.txt and sitemap.xml |
 
-Edit the CSS variables near the top of `css/styles.css`. The first `:root` block is the light palette; the dark palette is in the `prefers-color-scheme` block and the `:root[data-theme="dark"]` block. System preference is used until a visitor changes the theme; that choice is saved in their browser.
+Project records can include `repo` and `live` URLs. Training records can include `verify`. Profile links are records with `label` and `url`. Use public links you want recruiters to visit. The displayed years, study history, and credentials come from the resume. Keep the original Word document out of Git. Supply a public PDF with private contact details removed.
 
-## Preview locally
+Keep the existing record IDs when editing. Project IDs link the three featured cards to individual entries on the projects page. To select a different project, change `featured` and its optional `taglines` entry. Affiliation uses the existing ICpEP-SE leadership record. Achievements use the eligibility record and education distinctions.
 
-From the project directory, run a local static server:
+The shipped portrait is an 8.7 KB WebP made from the supplied photo. For directional photos, put your images under `assets/profile/` and set `portfolio.portraits` to an object with `center`, `left`, `right`, `up`, and `down` paths. The single-photo layout uses a slight tilt on a fine pointer. Both effects respect reduced motion.
 
-```powershell
-python -m http.server 8000
-```
+## Add or remove a section
 
-Open `http://localhost:8000`. `node --check js/app.js` and `node --check data/resume.js` check JavaScript syntax; there is no package install or build command.
+The homepage filters empty collections before applying the CSS counter. To enable an existing optional section, populate the corresponding field in `data/site.js`.
 
-## Deploy on GitHub Pages
+- `blog` accepts `{title, date, excerpt, url}`. Use sortable year-month dates, such as the format `YYYY-MM`.
+- `recommendations` accepts `{name, title, quote}`.
+- `github` accepts the account handle. The site fetches the six most recently updated public repositories, shows three on the homepage, and caches the response for the browser session. On failure the account link stays available.
 
-The included `.github/workflows/deploy.yml` publishes the repository root whenever a commit reaches `main`. GitHub Pages on GitHub Free requires a public repository, and published Pages sites are public. The original `.docx` resume is ignored by Git and must stay out of the repository; only the edited site data is published.
+For a new kind of section, add its slug and label to `sections`, add its availability condition and renderer to `js/site.js`, and run `node tools/pages.cjs`. For newly enabled optional pages or changes to name, role, canonical URL or portrait branding, use the same command to refresh the static page metadata and sitemap. Review and commit the generated files. The checked-in site runs without Node or a build step. Replace `assets/og-preview.png` if the identity in the share artwork changes.
 
-1. Create a **public** repository on GitHub, for example `career-map-resume`. Leave “Add a README” unchecked.
-2. Replace `YOUR-USERNAME` and `YOUR-REPOSITORY` in `data/resume.js` and the canonical/Open Graph/Twitter URL fields in `index.html`. For the example repository, the site URL is `https://YOUR-USERNAME.github.io/career-map-resume/`.
-3. In PowerShell, from this folder, connect and push. The `safe.directory` option is scoped to this repository command because the managed workspace may assign `.git` a different Windows owner; it does not change your global Git settings.
+## Appearance and controls
+
+Edit `css/tokens.css` to change the light and dark palettes together. To switch accents, uncomment one of the named **Deep Emerald** or **Royal Navy** blocks. Leave the other commented. The site follows the system theme until a visitor chooses a theme. Reduced motion suppresses the entrance effect and photo movement.
+
+Ask opens with Ctrl/Cmd+K. The typing test opens with Ctrl/Cmd+J or T. Tab restarts an active or finished test from the typing field, and Shift+Tab moves backward. The maze opens with G and supports WASD, arrow keys, and touch buttons. Escape closes any dialog. The four-step tour remembers dismissal or completion on the device. Replay it from the footer. Shortcut handlers ignore editable fields.
+
+## Inputs that have not been supplied
+
+- [ADD: canonical site URL] — replace `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/` in `data/resume.js`.
+- [ADD: resume PDF] — add `assets/resume.pdf` and set `basics.pdfAvailable` to true.
+- [ADD: public profile URLs] and [ADD: GitHub handle] — optional.
+- [ADD: project live or repository URLs] and [ADD: certificate verification URLs] — optional.
+
+Blog posts, recommendations and homepage stats were omitted because no suitable entries were supplied.
+
+## Publish after approval
+
+1. Approve and review the redesign locally. This branch has no automatic deployment on push.
+2. When choosing the remote, create an empty public GitHub repository and select **Settings → Pages → Source → GitHub Actions**. Set the canonical URL to the final Pages URL and run `node tools/pages.cjs`. Commit those changes on `redesign`.
+3. After approval to publish, connect the repository. In this Windows workspace the repository was created under another local account. The following commands scope Git’s ownership exception to the command. Replace the uppercase account and repository placeholders with your values.
 
    ```powershell
    git -c safe.directory=E:/Resume remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+   git -c safe.directory=E:/Resume switch main
+   git -c safe.directory=E:/Resume merge --ff-only redesign
    git -c safe.directory=E:/Resume push -u origin main
    ```
 
-4. On GitHub, open **Settings → Pages**, set **Source** to **GitHub Actions**, and save. Check the **Actions** tab for the deployment run; its environment summary shows the live URL.
-5. To update the live site later, edit the data or assets, then stage and push the changes:
+4. Open the deployment shown in the **Actions** tab. The existing workflow publishes on pushes to main. For subsequent updates, commit reviewed changes and push to main.
 
-   ```powershell
-   git -c safe.directory=E:/Resume add -A
-   git -c safe.directory=E:/Resume commit -m "Update resume site"
-   git -c safe.directory=E:/Resume push
-   ```
-
-   If Git asks for a commit identity, configure your own `user.name` and `user.email` before committing.
-
-No custom domain is configured. For a custom domain, add the domain in GitHub Pages settings and a matching `CNAME` file before changing DNS.
-
-## After deployment
-
-- Open the live URL on your phone and check the vertical map at a narrow screen width.
-- Test the Plain resume toggle, keyboard station navigation, light/dark toggle, contact email, and PDF control.
-- Share the URL in a preview tool or messaging app and confirm the 1200 × 630 image and title appear.
-- Run Lighthouse in Chrome or Edge on mobile emulation; review Performance, Accessibility, Best Practices, and SEO.
-- Add the PDF, then test its download and the print layout with Ctrl+P.
+After publishing, open the live homepage on a phone, follow a full-page link, test the share preview, run mobile Lighthouse, download the supplied PDF, print the plain resume and replay the tour. Open an invalid nested URL to check the custom 404 and its return link.
