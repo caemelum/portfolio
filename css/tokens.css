@@ -26,22 +26,22 @@
 :root {
   color-scheme: dark;
 
-  /* Palette: charcoal, warm ivory, and amber with the photo's poster red. */
-  --bg: light-dark(#f5eee5, #0e0e0e);
-  --surface: light-dark(#fff9f0, #181716);
-  --surface-raised: light-dark(#eee2d4, #21201e);
-  --ink: light-dark(#2b1b15, #dac5a7);
-  --muted: light-dark(#6b5b4e, #c2b39f);
-  --line: light-dark(#d8caba, #343330);
-  --accent: light-dark(#805633, #dac5a7);
-  --accent-ink: light-dark(#fff9f0, #17110e);
-  --hover: light-dark(#633b23, #edd6b6);
-  --sand: light-dark(#8d6442, #dac5a7);
-  --red: light-dark(#a93628, #e04c36);
+  /* Espresso shadows and copper light from the café portrait. */
+  --bg: light-dark(#f7ecdf, #150d0b);
+  --surface: light-dark(#fff7ed, #201512);
+  --surface-raised: light-dark(#efddca, #2d1e18);
+  --ink: light-dark(#342019, #f3dfc9);
+  --muted: light-dark(#705244, #cbb3a2);
+  --line: light-dark(#d5bcaa, #50382b);
+  --accent: light-dark(#85451f, #e6ac7c);
+  --accent-ink: light-dark(#fff7ed, #25140c);
+  --hover: light-dark(#663214, #f6c89c);
+  --sand: light-dark(#865130, #e5bb95);
+  --red: light-dark(#9a432c, #e89478);
   --success: light-dark(#315c42, #9bc5a2);
   --warning: light-dark(#76500f, #e3bc72);
   --error: light-dark(#9d3028, #e38d80);
-  --hero-bg: #0e0e0e;
+  --hero-bg: #150d0b;
   --hero-ink: #f2e8da;
   --hero-sand: #dac5a7;
   --hero-red: #e04c36;
@@ -49,7 +49,7 @@
   --shadow: color-mix(in srgb, #000 22%, transparent);
   --shadow-soft: 0 0.5rem 2rem var(--shadow);
   --shadow-card: 0 0.75rem 2rem color-mix(in srgb, #000 16%, transparent);
-  --portrait-filter: brightness(1.08) saturate(.94) contrast(1.04);
+  --portrait-glow: light-dark(rgb(189 125 77 / 23%), rgb(155 74 33 / 32%));
   --portrait-shade: color-mix(in srgb, #090807 34%, transparent);
   --hero-border: color-mix(in srgb, var(--sand) 18%, transparent);
   --hero-rule: color-mix(in srgb, var(--sand) 25%, transparent);
