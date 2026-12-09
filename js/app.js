@@ -15,6 +15,48 @@
     })[character]);
 
   const byId = (id) => document.getElementById(id);
+  const stops = byId("map-stops");
+  const projects = data.projects;
+  if (projects.length) {
+    const points = projects.map((project, index) => ({
+      x: projects.length === 1 ? 50 : 10 + 80 * index / (projects.length - 1),
+      y: [66, 66, 38, 38, 63][index % 5]
+    }));
+    byId("active-track").setAttribute("d", "M-4 66 " +
+      points.map(({ x, y }) => `L${x} ${y}`).join(" ") + ` H104`);
+    const selectStop = (index) => {
+      const project = projects[index];
+      byId("ticket-title").textContent = project.title;
+      byId("ticket-copy").textContent = project.description;
+      byId("stop-count").textContent = `Stop ${index + 1} / ${projects.length}`;
+      Array.from(stops.children).forEach((button, i) =>
+        button.setAttribute("aria-pressed", String(i === index)));
+    };
+    projects.forEach((project, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "map-stop";
+      button.style.setProperty("--x", points[index].x + "%");
+      button.style.setProperty("--y", points[index].y + "%");
+      button.setAttribute("aria-label", project.title);
+      const label = document.createElement("span");
+      label.textContent = project.title;
+      button.append(label);
+      button.addEventListener("click", () => selectStop(index));
+      stops.append(button);
+    });
+    selectStop(Math.min(1, projects.length - 1));
+    stops.addEventListener("keydown", (event) => {
+      const index = Array.from(stops.children).indexOf(event.target);
+      if (index < 0 || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      const next = (index + (event.key === "ArrowRight" ? 1 : -1) + projects.length) % projects.length;
+      stops.children[next].focus();
+      selectStop(next);
+    });
+  } else {
+    stops.closest("section").hidden = true;
+  }
   byId("person-name").textContent = data.basics.name;
   byId("person-role").textContent = data.basics.role;
   byId("person-summary").textContent = data.basics.summary;
@@ -115,6 +157,15 @@
   }
 
   const viewToggle = byId("view-toggle");
+  let closedBeforePrint = [];
+  window.addEventListener("beforeprint", () => {
+    closedBeforePrint = Array.from(document.querySelectorAll("details[data-station]:not([open])"));
+    closedBeforePrint.forEach(station => { station.open = true; });
+  });
+  window.addEventListener("afterprint", () => {
+    closedBeforePrint.forEach(station => { station.open = false; });
+    closedBeforePrint = [];
+  });
   viewToggle.addEventListener("click", () => {
     const enteringPlain = document.documentElement.dataset.view !== "plain";
     document.documentElement.dataset.view = enteringPlain ? "plain" : "map";
@@ -157,6 +208,7 @@
   const currentTheme = () => root.dataset.theme || (systemTheme.matches ? "dark" : "light");
   const updateThemeButton = () => {
     const dark = currentTheme() === "dark";
+    themeToggle.setAttribute("aria-label", "Dark mode");
     themeToggle.setAttribute("aria-pressed", String(dark));
     themeLabel.textContent = dark ? "Use light mode" : "Use dark mode";
     themeIcon.textContent = dark ? "☼" : "◐";
