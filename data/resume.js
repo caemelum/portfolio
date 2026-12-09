@@ -11,7 +11,7 @@ window.resumeData = {
     availability: "Seeking on-the-job training beginning January 2027",
     email: "carmelo.balsarza@gmail.com",
     profiles: [],
-    canonicalUrl: "https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/",
+    canonicalUrl: "https://caemelum.github.io/YOUR-REPOSITORY/",
     pdfAvailable: false
   },
   sectionLabels: {
