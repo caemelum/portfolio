@@ -12,7 +12,8 @@ Sumward.ui = (() => {
   function focus() {stage.focus({preventScroll:true});}
   function init(g) {
     const difficulty=byId("difficulty");
-    for(const [value,mode] of Object.entries(S.config.modes))difficulty.add(new Option(mode.label,value));
+    difficulty.replaceChildren(...Object.entries(S.config.modes).map(([value,mode])=>new Option(mode.label,value)));
+    setText(byId("world-total"),S.levels.length);
     difficulty.onchange=()=>g.setDifficulty(difficulty.value);
     document.querySelectorAll("[data-icon]").forEach(el=>S.art.icon(el,el.dataset.icon));
     document.querySelectorAll("[data-word]").forEach(el=>S.lettering.paint(el,el.dataset.word));
@@ -68,7 +69,8 @@ Sumward.ui = (() => {
     byId("difficulty").value=g.difficulty;
     byId("difficulty").disabled=g.mode!=="title";
     const detail={explorer:"Smaller numbers · slower critters",classic:"Standard puzzles and patrols",expert:"Larger numbers · faster critters"};
-    setText(byId("difficulty-detail"),mode.lives+" lives · "+detail[g.difficulty]);
+    const locked=g.mode==="title"?"":" · Change on the world map before starting a trail.";
+    setText(byId("difficulty-detail"),mode.lives+" lives · "+detail[g.difficulty]+locked);
     const title=g.mode==="title" || (g.mode==="help" && g.helpReturn==="title");
     byId("title-screen").hidden=!title || g.mode==="help";
     stage.classList.toggle("on-title",title);

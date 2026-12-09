@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#191620">
   <title>Sumward · Math Adventure</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=301b40d155f5">
 </head>
 <body>
   <header class="masthead">
@@ -34,7 +34,7 @@
           <div class="title-copy">
             <div class="title-kicker"><span aria-hidden="true">✦</span> A MATH ADVENTURE</div>
             <h1><span class="sr-only">Sumward</span><canvas class="big-title" id="title-art" aria-hidden="true"></canvas></h1>
-            <p>Run, jump, and solve your way through<br>six enchanted worlds.</p>
+            <p>Run, jump, and solve your way through<br><span id="world-total">8</span> enchanted worlds.</p>
             <button id="start-button" class="gold-button" type="button"><i class="play-triangle"></i>Start adventure <kbd>ENTER</kbd></button>
           </div>
         </div>
@@ -62,29 +62,31 @@
       <div class="map-heading">
         <h2 id="map-heading"><canvas data-icon="map"></canvas>World map</h2>
         <span class="map-line"></span>
-        <span class="cleared"><b id="cleared-count">0 / 6</b> CLEARED</span>
+        <span class="cleared"><b id="cleared-count">0 / 8</b> CLEARED</span>
       </div>
       <div class="difficulty-control"><label for="difficulty">Trail difficulty</label>
-        <select id="difficulty" aria-describedby="difficulty-detail"></select>
-        <span id="difficulty-detail"></span>
+        <select id="difficulty" aria-describedby="difficulty-detail" disabled>
+          <option>Loading game…</option>
+        </select>
+        <span id="difficulty-detail" role="status"></span>
       </div>
       <div id="world-cards" class="world-cards"></div>
     </section>
     <footer><canvas data-icon="spark"></canvas><span class="tip-label">TRAIL TIP</span><span id="tip-text">Bump a golden rune block from below to find a math puzzle.</span></footer>
   </main>
   <!-- Ordered classic modules keep the adventure playable by double-clicking this file. -->
-  <script src="src/config.js"></script>
-  <script src="src/input.js"></script>
-  <script src="src/sprites.js"></script>
-  <script src="src/lettering.js"></script>
-  <script src="src/landscape.js"></script>
-  <script src="src/levels.js"></script>
-  <script src="src/player.js"></script>
-  <script src="src/math.js"></script>
-  <script src="src/objects.js"></script>
-  <script src="src/renderer.js"></script>
-  <script src="src/sound.js"></script>
-  <script src="src/ui.js"></script>
-  <script src="src/game.js"></script>
+  <script src="src/config.js?v=ac6a01427202"></script>
+  <script src="src/input.js?v=f28fad58f6ad"></script>
+  <script src="src/sprites.js?v=e602cf124763"></script>
+  <script src="src/lettering.js?v=f1bddde62dde"></script>
+  <script src="src/landscape.js?v=bdd7e232a466"></script>
+  <script src="src/levels.js?v=36679764f431"></script>
+  <script src="src/player.js?v=db35cacbf519"></script>
+  <script src="src/math.js?v=5970b333d5eb"></script>
+  <script src="src/objects.js?v=8e90ba93a931"></script>
+  <script src="src/renderer.js?v=9336dd8b4ddd"></script>
+  <script src="src/sound.js?v=eeee0a38c079"></script>
+  <script src="src/ui.js?v=7f3fc46f80ae"></script>
+  <script src="src/game.js?v=565c1f06cfb0"></script>
 </body>
 </html>

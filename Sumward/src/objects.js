@@ -2,7 +2,8 @@
 Sumward.objects = (() => {
   function make(world) {
     const d=world.data;
-    world.gates=d.gates.map(x=>({x,y:d.floorY-57,w:19,h:57,gate:true,used:false}));
+    world.gates=d.gates.map((x,i)=>({x,y:d.floorY-57,w:19,h:57,gate:true,used:false,
+      operation:d.gateOperations?.[i] ?? d.gateOperation}));
     world.solids.push(...world.gates);
     world.enemies=d.enemies.map(([x,range])=>({x,y:d.floorY-11,w:17,h:11,home:x,range,speed:17,dir:1}));
     world.nest={x:d.nest,done:false,problem:null};
@@ -13,7 +14,7 @@ Sumward.objects = (() => {
     // Ask at the barrier before the player can enter the next part of the trail.
     for(const gate of w.gates) {
       if(!gate.used && p.x+p.w>=gate.x-6 && p.x<gate.x+gate.w) {
-        ask(gate,"Lantern gate",w.data.gateOperation); return;
+        ask(gate,"Lantern gate",gate.operation); return;
       }
     }
     if(!nest.problem && p.x>nest.x-185) {

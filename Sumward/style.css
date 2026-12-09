@@ -106,6 +106,8 @@ h1 { margin: 7px 0 5px -6px; line-height: 0; }
 .topic-symbol { color: #f4cb7d; font: 700 15px/1 var(--mono); }
 .theme-1 .topic-symbol { color: #accca7; }
 .theme-2 .topic-symbol { color: #c8a6db; }
+.theme-3 .topic-symbol { color: #a4d4d8; }
+.theme-4 .topic-symbol { color: #f4d696; }
 .active-marker { margin-inline: 6px 1px; display: grid; place-items: center; color: var(--gold); }
 .active-marker canvas { width: 15px; height: 15px; }
 footer { padding: 19px 0 5px; gap: 9px; color: #b8a9c0; font-size: 13px; }

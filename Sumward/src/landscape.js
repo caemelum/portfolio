@@ -136,7 +136,9 @@ Sumward.scenery = (() => {
   const soilColors=[
     ["#292331","#493341","#68464c","#92604e","#b5824f","#e5a956","#ffe098"],
     ["#1f303b","#30434a","#405953","#536f59","#588661","#86b96f","#cfdf94"],
-    ["#27243c","#40364f","#544366","#775a80","#856ba1","#af8ac0","#deafda"]
+    ["#27243c","#40364f","#544366","#775a80","#856ba1","#af8ac0","#deafda"],
+    ["#21374a","#344958","#496377","#60829a","#78a5b2","#a4d4d8","#e1fbf5"],
+    ["#322837","#51404a","#714948","#8d6156","#ac795c","#d09b66","#f4d696"]
   ];
   function turf(c,x,y,w,h,theme,seed,deep=true) {
     const rng=random(seed),col=soilColors[theme], height=i=>y+Math.floor(Math.sin(i*.056+seed)*1.35);
@@ -255,7 +257,9 @@ Sumward.scenery = (() => {
   const themes=[
     {sky:["#766180","#cd9091","#f5c894"],mount:"#9c7681",lit:"#c09996",shadow:"#896a78",far:"#816774",pine:["#594b5b","#736071"],near:["#423c4c","#564655"]},
     {sky:["#284553","#59817c","#c3bd91"],mount:"#617f7d",lit:"#769895",shadow:"#546c70",far:"#4f6967",pine:["#355653","#466c64"],near:["#263e40","#375652"]},
-    {sky:["#30304d","#665780","#b28caa"],mount:"#716387",lit:"#8f7a9d",shadow:"#5e5676",far:"#5a4e70",pine:["#443d5c","#544a68"],near:["#353149","#473c59"]}
+    {sky:["#30304d","#665780","#b28caa"],mount:"#716387",lit:"#8f7a9d",shadow:"#5e5676",far:"#5a4e70",pine:["#443d5c","#544a68"],near:["#353149","#473c59"]},
+    {sky:["#344c6a","#78a9bd","#d8e5dd"],mount:"#789eac",lit:"#d5edf0",shadow:"#5c8197",far:"#527784",pine:["#385966","#608695"],near:["#263f53","#496779"]},
+    {sky:["#453143","#ae675a","#f2cb8d"],mount:"#a17b72",lit:"#ddb391",shadow:"#816069",far:"#815d58",pine:["#533e49","#775758"],near:["#403040","#644944"]}
   ];
   function amberTree(c,x,y,size,seed) {
     const rng=random(seed);
@@ -297,6 +301,24 @@ Sumward.scenery = (() => {
     for(let x=-4;x<w+10;x+=thumbnail?4:7)pine(c,x,low+Math.sin(x*.018)*h*.06,h*(.09+rng()*.13),[t.far],x);
     rect(c,0,low+h*.05,w,h*.2,t.far);
     if(index===2) castle(c,w*(thumbnail?.66:.72),h*.82,thumbnail?.44:.84);
+    if(index===3){
+      // A stone viaduct crosses the valley behind the playable trail.
+      const deck=h*.60, span=Math.max(16,Math.round(w/9));
+      rect(c,0,deck,w,h*.035,t.shadow);
+      for(let x=0;x<w;x+=span){
+        rect(c,x,deck,span*.18,h*.35,t.shadow);
+        poly(c,[[x,deck],[x+span*.45,deck],[x+span*.18,deck+h*.10]],t.shadow);
+        poly(c,[[x+span*.58,deck],[x+span,deck],[x+span,deck+h*.12]],t.shadow);
+      }
+      rect(c,0,deck-1,w,2,t.lit);
+    }
+    if(index===4){
+      const x=Math.round(w*.64), y=Math.round(h*.48), radius=Math.max(5,Math.round(h*.09));
+      rect(c,x-radius-2,y-radius,radius*2+5,h*.5,t.shadow);
+      poly(c,[[x-radius-6,y-radius],[x,y-radius*2.5],[x+radius+6,y-radius]],t.pine[0]);
+      disk(c,x,y,radius,t.lit);disk(c,x,y,radius-2,t.near[0]);
+      rect(c,x,y-radius*.65,1,radius*.65,t.lit);rect(c,x,y,radius*.5,1,t.lit);
+    }
     for(let i=0;i<(thumbnail?32:72);i++) {
       const x=rng()*w,b=h*(.91+.035*Math.sin(x*.04));
       const edge=Math.abs(x/w-.5)*2;
