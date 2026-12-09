@@ -58,14 +58,26 @@ function projects(full){
    return '<article class="card project-card" id="'+esc(p.id)+'">'+projectCover(p)+'<div class="project-copy"><span class="kind">'+esc(p.technologies.slice(0,2).join(" / "))+'</span><h3>'+title+'</h3><p>'+esc(p.subtitle)+'</p>'+more+(full?'<p class="tech-list">'+esc(p.technologies.join(" · "))+'</p>':'')+'<div class="project-links">'+demo+external(p.repo,"Repository")+external(p.live,"Live site")+'</div></div></article>';
  }).join("")+'</div>';
 }
+function skillGroups(){
+ return '<div class="skill-groups">'+r.skills.map((group,index)=>`
+   <details class="skill-group"${index===0?" open":""}>
+     <summary><span class="skill-orbit" aria-hidden="true"></span><span>${esc(group.name)}</span><span class="expand-mark" aria-hidden="true"></span></summary>
+     <ul>${group.items.map(skill=>'<li>'+esc(skill)+'</li>').join("")}</ul>
+   </details>`).join("")+'</div>';
+}
+function milestones(entries){
+ return '<div class="milestones">'+entries.map(([date,title,body,action])=>`
+   <details><summary><span class="milestone-date">${esc(date)}</span><span>${esc(title)}</span><span class="expand-mark" aria-hidden="true"></span></summary>
+   <div class="milestone-body"><p>${esc(body)}</p>${action||""}</div></details>`).join("")+'</div>';
+}
 function content(id,full){
  switch(id){
  case "projects":return projects(full);
  case "experience":return '<div class="timeline">'+r.experience.map(x=>item(x.date,x.title,x.organization)).join("")+'</div><div class="stack-row">'+r.skills[0].items.map(chip).join("")+link("stack/","All stack →")+'</div>';
- case "stack":return '<div class="cards">'+r.skills.map((x,i)=>card(String(i+1).padStart(2,"0"),x.name,x.items.join(" · "))).join("")+'</div>';
- case "certifications":return '<div class="cards">'+r.training.slice(0,full?undefined:3).map(x=>card(x.date,x.provider,x.title,external(x.verify,"Verify"))).join("")+'</div>';
+ case "stack":return skillGroups();
+ case "certifications":return milestones(r.training.map(x=>[x.date,x.provider,x.title,external(x.verify,"Verify")]));
  case "affiliations":return affiliation?'<div class="chips">'+chip(affiliation.organization)+'</div>':"";
- case "achievements":return '<div class="cards">'+highlights.map(x=>card(x[0],x[1],x.slice(2).join(" · "))).join("")+'</div>';
+ case "achievements":return milestones(highlights.map(([date,title,...body])=>[date,title,body.join(" · ")]));
  case "contact":return '<p class="contact-location">'+esc(b.location)+'</p><p>'+mail+'</p><div class="actions"><button data-copy>Copy email</button><a class="button" href="mailto:'+esc(b.email)+'">Open mail app ↗</a><output class="copy-status" aria-live="polite"></output></div>';
  case "github":return '<div id="repos">'+external("https://github.com/"+encodeURIComponent(s.github),"@"+s.github)+'</div>';
  case "blog":return '<div class="cards">'+s.blog.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,full?undefined:3).map(x=>card(monthYear(x.date),x.title,x.excerpt,external(x.url,"Read post"))).join("")+'</div>';
@@ -85,7 +97,7 @@ if(page==="home"){
  const focus=r.skills.flatMap(group=>group.items);
  const strip='<div class="marquee" aria-label="Technical skills"><div class="marquee-track">'+[false,true].map(duplicate=>'<span'+(duplicate?' aria-hidden="true"':'')+'>'+focus.map(skill=>esc(skill)+' <i aria-hidden="true">✳</i> ').join("")+'</span>').join("")+'</div></div>';
  const sectionContent=(id)=>{
-   if(id==="certifications")return '<div class="credential-list">'+r.training.map(x=>'<details><summary><span>'+esc(x.date)+'</span>'+esc(x.provider)+'</summary><p>'+esc(x.title)+'</p></details>').join("")+'</div>';
+
    if(id==="experience")return '<div class="timeline">'+r.experience.map(x=>item(x.date,x.title,x.organization)).join("")+'</div>';
    return content(id,false);
  };
