@@ -9,7 +9,8 @@ const {resumeData:r,portfolio:s}=context.window;
 const esc = str=>String(str).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const titles={home:r.basics.name,...Object.fromEntries(s.sections),...s.extraPages,"404":"Page unavailable"};
 const requested=process.argv.slice(2);
-for(const page of requested.length?requested:Object.keys(titles)){
+const enabled=Object.keys(titles).filter(page=>!["blog","recommendations","github"].includes(page)||s[page].length);
+for(const page of requested.length?requested:enabled){
  const prefix=page==="home"||page==="404"?"":"../";
  const file=page==="404"?"404.html":prefix?page+"/index.html":"index.html";
  fs.mkdirSync(path.dirname(file),{recursive:true});

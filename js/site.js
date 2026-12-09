@@ -57,7 +57,8 @@ const main=document.querySelector("main");
 if(page==="home"){
  main.innerHTML=hero+utility+'<div class="collection">'+sections.map(([id,label])=>'<section class="section" id="'+id+'"><div class="rowhead"><h2>'+label+'</h2>'+link(id+'/',id==="contact"?"Contact details →":"All "+label+" →","jump")+'</div>'+content(id,false)+'</section>').join("")+'</div>';
 } else if(page==="resume"){
- main.innerHTML=renderResume();
+ main.innerHTML=renderResume({r,b,esc,mail,item,external,url});
+ document.querySelector("#print-resume").onclick=()=>window.print();
 } else if(page==="404"){
  main.innerHTML='<div class="page-body"><p class="eyeline">404</p><h1>Page unavailable</h1>'+link("","Return to the homepage →")+'</div>';
 } else {
