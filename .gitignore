@@ -4,3 +4,6 @@ Carmelo_Marc_Balsarza_Resume.docx
 # Local output or browser test artifacts.
 .edge-test/
 *.log
+
+# Design reference supplied for local review; never include it in Pages output.
+/template/

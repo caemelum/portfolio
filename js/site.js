@@ -22,7 +22,7 @@ const icons = {
   neonindex:'<path d="M17 15h28l7 7h46v24H17zM27 33h19m8 0h16"/>',
   "file-autosorter":'<path d="M17 12h20v12H17zM17 34h20v12H17zM42 18h15v22h16m-16-22h16m5-6h24v12H78zM78 34h24v12H78z"/>'
 };
-const art = id => '<svg class="art" aria-hidden="true" viewBox="0 0 120 56" fill="none" stroke="currentColor" stroke-width="1.4">'+(icons[id] || '<path d="m44 16-14 12 14 12m32-24 14 12-14 12m-11-28-9 32"/>')+'</svg>';
+const art = id => '<svg class="art" aria-hidden="true" viewBox="0 0 120 56" fill="none" stroke="currentColor">'+(icons[id] || '<path d="m44 16-14 12 14 12m32-24 14 12-14 12m-11-28-9 32"/>')+'</svg>';
 const highlights = [...r.eligibility.map(x=>[x.date,x.title,x.issuer,x.detail]),...r.education.filter(x=>x.distinction || /Honors/.test(x.qualification)).map(x=>[x.date,x.institution,x.distinction || x.qualification])];
 const affiliation = r.experience.find(x=>x.id==="icpep-vice-president");
 const available = {blog:s.blog.length,stack:r.skills.length,projects:r.projects.length,experience:r.experience.length,certifications:r.training.length,recommendations:s.recommendations.length,affiliations:!!affiliation,github:!!s.github,achievements:highlights.length,contact:!!b.email};
@@ -72,6 +72,22 @@ if(page==="home"){
 } else {
  const pageTitle=s.extraPages[page]||labels[page]||"Portfolio";
  main.innerHTML='<div class="page-body">'+link("","← Overview","back-link")+'<header class="page-heading"><p class="eyeline">PORTFOLIO / '+esc(pageTitle.toUpperCase())+'</p><h1>'+esc(pageTitle)+'</h1></header>'+content(page,true)+'</div>';
+}
+const marqueeTrack=document.querySelector(".marquee-track");
+if(marqueeTrack){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ const styles=getComputedStyle(document.documentElement);
+ const speed=Number.parseFloat(styles.getPropertyValue("--duration-marquee-speed"));
+ const easing=styles.getPropertyValue("--ease-marquee").trim();
+ let marqueeAnimation;
+ const rebuildMarquee=()=>{
+   marqueeAnimation?.cancel();marqueeAnimation=undefined;
+   if(reduced.matches)return;
+   const distance=marqueeTrack.scrollWidth/2;
+   if(distance<=0)return;
+   marqueeAnimation=marqueeTrack.animate([{transform:"translateX(0)"},{transform:"translateX(-"+distance+"px)"}],{duration:distance*1000/speed,easing,iterations:Infinity});
+ };
+ rebuildMarquee();document.fonts?.ready.then(rebuildMarquee);addEventListener("resize",rebuildMarquee);reduced.addEventListener("change",rebuildMarquee);
 }
 document.addEventListener("click",async e=>{
  const btn=e.target.closest("[data-copy]"); if(!btn)return;

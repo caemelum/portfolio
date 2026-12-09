@@ -4,7 +4,11 @@ const {handlers,show,close,dialog}=window.desk;
 const {s,url}=portfolioUI;
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const fine=matchMedia("(hover:hover) and (pointer:fine)");
-const frame=document.querySelector(".mat");
+const motionTokens=getComputedStyle(document.documentElement);
+const tiltAngle=Number.parseFloat(motionTokens.getPropertyValue("--portrait-tilt-angle"));
+const directionDeadzone=Number.parseFloat(motionTokens.getPropertyValue("--portrait-direction-deadzone"));
+const normalizedCenter=Number.parseFloat(motionTokens.getPropertyValue("--portrait-normalized-center"));
+const frame=document.querySelector(".portrait-frame");
 if(frame){
  const img=frame.querySelector("img");
  const directions=s.portraits;
@@ -14,11 +18,11 @@ if(frame){
  frame.parentElement.onpointermove=e=>{
    if(!fine.matches || reduced.matches || e.pointerType==="touch")return;
    const rect=frame.parentElement.getBoundingClientRect();
-   const x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;
+   const x=(e.clientX-rect.left)/rect.width-normalizedCenter,y=(e.clientY-rect.top)/rect.height-normalizedCenter;
    if(five){
-     const direction=Math.max(Math.abs(x),Math.abs(y))<.12?"center":Math.abs(x)>Math.abs(y)?(x>0?"right":"left"):(y>0?"down":"up");
+     const direction=Math.max(Math.abs(x),Math.abs(y))<directionDeadzone?"center":Math.abs(x)>Math.abs(y)?(x>0?"right":"left"):(y>0?"down":"up");
      const next=url(directions[direction]);if(img.src!==next)img.src=next;
-   }else{frame.style.setProperty("--rx",(-y*7)+"deg");frame.style.setProperty("--ry",(x*7)+"deg");}
+   }else{frame.style.setProperty("--rx",(-y*tiltAngle)+"deg");frame.style.setProperty("--ry",(x*tiltAngle)+"deg");}
  };
  frame.parentElement.onpointerleave=center;reduced.addEventListener("change",center);fine.addEventListener("change",center);
 }
@@ -62,6 +66,7 @@ const home=document.body.dataset.page==="home";
 const tourKey="cmb.editorial.tour.v1";
 handlers.set("tour",(title,body)=>{
  if(!home){location.assign(url("?tour=1"));return;}
+ const placementThreshold=Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tour-placement-threshold"));
  const steps=[
    ["#hero h1","Profile","Your starting point for my work, studies, and contact details."],
    [".collection .rowhead","Section directory","Follow an “All” link for the complete collection."],
@@ -76,7 +81,7 @@ handlers.set("tour",(title,body)=>{
    if(userInitiated)highlight?.scrollIntoView({block:"center",behavior:"instant"});
    highlight?.classList.add("spotlight");
    const bounds=highlight?.getBoundingClientRect();
-   dialog.classList.toggle("tour-above",!!bounds && bounds.top>innerHeight*.52);
+   dialog.classList.toggle("tour-above",!!bounds && bounds.top>innerHeight*placementThreshold);
    title.textContent=heading;body.innerHTML='<p></p><div class="actions"><button id="tour-skip">Skip tour</button><button class="primary" id="tour-next"></button><small></small></div>';
    body.querySelector("p").textContent=copy;body.querySelector("small").textContent=(step+1)+" of "+steps.length;
    body.querySelector("#tour-skip").onclick=close;

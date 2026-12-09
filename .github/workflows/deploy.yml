@@ -24,10 +24,12 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Refresh Sumward asset versions
         run: node tools/sumward-assets.cjs
+      - name: Prepare Pages directory without the reference source
+        run: rsync -a --exclude='/.git/' --exclude='/.github/' --exclude='/template/' --exclude='/_site/' ./ _site/
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: _site/
   deploy:
     needs: package
     runs-on: ubuntu-latest

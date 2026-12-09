@@ -1,11 +1,11 @@
 (() => {
  const root=document.documentElement;
- const system=matchMedia("(prefers-color-scheme: dark)");
  try{
    const saved=localStorage.getItem("cmb.theme");
    if(["light","dark"].includes(saved))root.dataset.theme=saved;
  }catch{}
- function current(){return root.dataset.theme||(system.matches?"dark":"light");}
+ if(!root.dataset.theme)root.dataset.theme="dark";
+ function current(){return root.dataset.theme==="light"?"light":"dark";}
  document.addEventListener("DOMContentLoaded",()=>{
    const button=document.querySelector("#theme");
    function sync(){
@@ -19,7 +19,7 @@
      }
    }
    button.onclick=()=>{root.dataset.theme=current()==="dark"?"light":"dark";try{localStorage.setItem("cmb.theme",root.dataset.theme);}catch{}sync();};
-   system.addEventListener("change",sync);sync();
+   sync();
    document.addEventListener("keydown",e=>{
      if(e.key==="Escape" && !document.querySelector("dialog[open]")){
        const menu=document.querySelector(".menu-toggle[aria-expanded=true]");
@@ -27,10 +27,20 @@
      }
    });
    if(!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
+     const motion=getComputedStyle(root);
+     const threshold=Number.parseFloat(motion.getPropertyValue("--reveal-threshold"));
+     const start=Number.parseFloat(motion.getPropertyValue("--reveal-start-vh"));
+     const reveal=element=>{
+       element.classList.add("arrived");
+       element.addEventListener("animationend",()=>element.classList.remove("arrived"),{once:true});
+     };
      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-       if(entry.isIntersecting){entry.target.classList.add("arrived");observer.unobserve(entry.target);}
-     }));
-     document.querySelectorAll(".collection section").forEach(section=>observer.observe(section));
+       if(entry.isIntersecting){observer.unobserve(entry.target);reveal(entry.target);}
+     }),{threshold});
+     document.querySelectorAll(".hero-topline,.hero-grid,.hero-bottom,.collection .section,.page-heading,.page-body .card,.footer-cta").forEach(element=>{
+       if(element.getBoundingClientRect().top<innerHeight*start)reveal(element);
+       else observer.observe(element);
+     });
    }
  });
 })();

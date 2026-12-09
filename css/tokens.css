@@ -1,32 +1,433 @@
-:root {
-  color-scheme: light dark;
-  --bg: light-dark(#f5eee5, #100c0a);
-  --surface: light-dark(#fff9f0, #1a1411);
-  --surface-raised: light-dark(#eee2d4, #241a16);
-  --ink: light-dark(#2b1b15, #f2e7da);
-  --muted: light-dark(#766157, #b5a391);
-  --line: light-dark(#ddcfc0, #3a2c24);
-  --accent: light-dark(#a63d2b, #f07852);
-  --accent-ink: light-dark(#fff9f0, #23140f);
-  --hover: light-dark(#843021, #ff9a6f);
-  --sand: light-dark(#9a6946, #e0b681);
-  --red: light-dark(#c93424, #ef4a32);
-  --hero-bg: #120d0b;
-  --hero-ink: #f5eadb;
-  --success: light-dark(#3f6b52, #8dbfa0);
-  --warning: light-dark(#8a5a12, #d9a441);
-  --error: light-dark(#a03636, #e08a8a);
-  --backdrop: color-mix(in srgb, var(--bg) 76%, transparent);
-  --shadow: color-mix(in srgb, var(--ink) 13%, transparent);
-  --serif: Fraunces, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* Inter is SIL Open Font License 1.1; see Inter-OFL.txt. */
+@font-face {
+  font-family: Inter;
+  src: url(../assets/fonts/inter-latin-ext.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
+@font-face {
+  font-family: Inter;
+  src: url(../assets/fonts/inter-latin.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2070, U+2074-207E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face {
   font-family: Fraunces;
   src: url(../assets/fonts/fraunces.woff2) format("woff2");
-  font-display: swap;
+  font-style: normal;
   font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Palette: charcoal, warm ivory, and amber with the photo's poster red. */
+  --bg: light-dark(#f5eee5, #0e0e0e);
+  --surface: light-dark(#fff9f0, #181716);
+  --surface-raised: light-dark(#eee2d4, #21201e);
+  --ink: light-dark(#2b1b15, #dac5a7);
+  --muted: light-dark(#6b5b4e, #c2b39f);
+  --line: light-dark(#d8caba, #343330);
+  --accent: light-dark(#805633, #dac5a7);
+  --accent-ink: light-dark(#fff9f0, #17110e);
+  --hover: light-dark(#633b23, #edd6b6);
+  --sand: light-dark(#8d6442, #dac5a7);
+  --red: light-dark(#a93628, #e04c36);
+  --success: light-dark(#315c42, #9bc5a2);
+  --warning: light-dark(#76500f, #e3bc72);
+  --error: light-dark(#9d3028, #e38d80);
+  --hero-bg: #0e0e0e;
+  --hero-ink: #f2e8da;
+  --hero-sand: #dac5a7;
+  --hero-red: #e04c36;
+  --backdrop: color-mix(in srgb, var(--bg) 82%, transparent);
+  --shadow: color-mix(in srgb, #000 22%, transparent);
+  --shadow-soft: 0 0.5rem 2rem var(--shadow);
+  --shadow-card: 0 0.75rem 2rem color-mix(in srgb, #000 16%, transparent);
+  --portrait-filter: brightness(1.08) saturate(.94) contrast(1.04);
+  --portrait-shade: color-mix(in srgb, #090807 34%, transparent);
+  --hero-border: color-mix(in srgb, var(--sand) 18%, transparent);
+  --hero-rule: color-mix(in srgb, var(--sand) 25%, transparent);
+  --hero-dot-halo: color-mix(in srgb, var(--hero-red) 18%, transparent);
+  --hero-copy-muted: color-mix(in srgb, var(--hero-ink) 82%, transparent);
+  --hero-foot-muted: color-mix(in srgb, var(--hero-ink) 76%, transparent);
+  --portrait-border: color-mix(in srgb, var(--sand) 38%, transparent);
+  --accent-border-hover: color-mix(in srgb, var(--accent) 60%, var(--line));
+  --project-art-rule: color-mix(in srgb, currentColor 28%, transparent);
+  --art-ink: #2b1b15;
+  --art-ink-on-dark: #ffffff;
+
+  /* Type roles. Inter and Fraunces are self-hosted. */
+  --font-body: Inter, system-ui, sans-serif;
+  --font-display: Fraunces, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --text-xs: .68rem;
+  --text-2xs: .62rem;
+  --text-sm: .82rem;
+  --text-body-sm: .91rem;
+  --text-base: 1rem;
+  --text-lead: clamp(1rem, 1.4vw, 1.16rem);
+  --text-card-title: 1.06rem;
+  --text-project-title: 1.3rem;
+  --text-item-title: 1.12rem;
+  --text-section: clamp(2.25rem, 5.4vw, 4.5rem);
+  --text-mobile-contact-title: 2rem;
+  --text-mobile-resume-title: clamp(2.5rem, 6vw, 4rem);
+  --text-mobile-footer-title: clamp(2.5rem, 11vw, 4rem);
+  --text-mobile-page-title: clamp(3rem, 13vw, 4.4rem);
+  --text-mobile-contact-heading: 2.35rem;
+  --text-display: clamp(3.8rem, 7.3vw, 7.15rem);
+  --text-display-mobile: clamp(3.35rem, 13.8vw, 5.25rem);
+  --text-page-title: clamp(3rem, 7vw, 6rem);
+  --text-footer-title: clamp(2.5rem, 6.3vw, 5.2rem);
+  --text-section-mobile: clamp(2rem, 9vw, 3.2rem);
+  --line-tight: .94;
+  --line-heading: 1.08;
+  --line-body: 1.7;
+  --tracking-display: -.085em;
+  --tracking-display-italic: -.075em;
+  --tracking-title: -.045em;
+  --tracking-page: -.08em;
+  --tracking-card: -.03em;
+  --tracking-brand: -.025em;
+  --tracking-sign: -.06em;
+  --tracking-nav: .08em;
+  --tracking-metadata: .075em;
+  --tracking-subtle: .04em;
+  --tracking-badge: .06em;
+  --tracking-caps: .09em;
+  --tracking-tight: -.055em;
+  --tracking-display-family: -.075em;
+  --tracking-section: -.075em;
+  --tracking-footer: -.075em;
+  --tracking-zero: 0;
+  --tracking-jump: .035em;
+  --tracking-counter: .025em;
+
+  /* Spacing scale: 4px through 96px. */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-card: 1.375rem;
+  --space-card-inset: .625rem;
+  --space-nav: clamp(var(--space-4), 2.7vw, 2.125rem);
+  --space-control: .625rem 1.125rem;
+  --space-page: clamp(var(--space-4), 4vw, 3.5rem);
+  --space-section: clamp(var(--space-12), 8vw, 6.5rem);
+  --space-hero: clamp(var(--space-6), 5vw, 4rem);
+  --space-hero-mobile: 1.25rem;
+  --space-section-mobile: 3.5rem;
+  --space-lift: .1875rem;
+  --space-negative-1: -.25rem;
+  --space-negative-2: -.5rem;
+  --reveal-offset: var(--space-5);
+  --menu-offset: var(--space-2);
+  --menu-offset-negative: -.5rem;
+  --hover-lift-negative: -.25rem;
+  --card-lift-negative: -.1875rem;
+  --skip-offscreen: -3rem;
+  --space-project-links: var(--space-5);
+
+  /* Layout, edge, and layering tokens. */
+  --content-width: 77.5rem;
+  --header-height: 5.5rem;
+  --header-height-mobile: 4.375rem;
+  --hero-min-height: 42.5rem;
+  --hero-grid-min-height: 31.875rem;
+  --portrait-max-width: 25.625rem;
+  --portrait-mobile-width: min(78%, 20.625rem);
+  --portrait-ratio: 4 / 5;
+  --portrait-mobile-ratio: 4 / 4.7;
+  --card-min-width: 16.25rem;
+  --project-art-height: 13.5rem;
+  --project-art-height-small: 12.2rem;
+  --project-art-circle-large: 68%;
+  --project-art-circle-small: 45%;
+  --project-art-circle-offset-x: 39%;
+  --project-art-circle-offset-y: 2%;
+  --project-art-circle-small-offset-x: -50%;
+  --project-art-icon-width: 70%;
+  --project-art-stroke-width: 1.15;
+  --percent-full: 100%;
+  --percent-half: 50%;
+  --percent-zero: 0%;
+  --hero-glow-right: -19%;
+  --hero-glow-bottom: -44%;
+  --hero-glow-stop: 68%;
+  --hero-role-max-width: 62%;
+  --hero-decoration-blend: 65%;
+  --portrait-shade-stop: 64%;
+  --dialog-width: 36.25rem;
+  --dialog-max-height: 86dvh;
+  --dialog-max-height-mobile: 90dvh;
+  --dialog-padding: clamp(var(--space-5), 4vw, var(--space-8));
+  --tour-width: 25.625rem;
+  --tour-max-height: 50dvh;
+  --tour-placement-threshold: .52;
+  --resume-width: 51.25rem;
+  --resume-date-width: 7.8rem;
+  --intro-measure: 48ch;
+  --caption-measure: 26ch;
+  --body-measure: 68ch;
+  --project-copy-measure: 3.2em;
+  --page-title-measure: 14ch;
+  --hero-title-measure: 15ch;
+  --indicator-size: .45rem;
+  --portrait-tilt-angle: 7deg;
+  --portrait-direction-deadzone: .12;
+  --portrait-normalized-center: .5;
+  --portrait-mobile-max: 24rem;
+  --query-min-width: 9ch;
+  --small-tap-gap: .5rem;
+  --desktop-content-min: 16.25rem;
+  --signature-mark-size: 2.625rem;
+  --signature-mark-size-mobile: 2.25rem;
+  --stack-card-min-height: 11.25rem;
+  --page-min-height: 58vh;
+  --hero-glow-size: min(52vw, 41.25rem);
+  --hero-grid-gap: clamp(var(--space-8), 7vw, 6.5rem);
+  --hero-grid-padding: clamp(var(--space-8), 6vw, 4.75rem);
+  --hero-section-top-padding: clamp(var(--space-6), 5vw, var(--space-16));
+  --contact-section-padding: clamp(var(--space-8), 7vw, var(--space-20));
+  --page-heading-padding: clamp(var(--space-12), 8vw, var(--space-24));
+  --footer-cta-padding: clamp(var(--space-8), 6vw, var(--space-16));
+  --footer-heading-size: clamp(2.5rem, 11vw, 4rem);
+  --page-heading-size-mobile: clamp(3rem, 13vw, 4.4rem);
+  --contact-heading-size: clamp(2.2rem, 5vw, 4rem);
+  --project-min-copy-height: 3.2em;
+  --control-height: 2.75rem;
+  --control-height-small: 2.375rem;
+  --border-width: 1px;
+  --border-focus: 2px;
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 500px;
+  --z-header: 5;
+  --z-dialog: 30;
+  --z-tour: 40;
+  --z-skip: 50;
+
+  /* Motion tokens; breakpoint values are repeated in @media rules because CSS
+     does not yet allow custom properties there. */
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-menu: 400ms;
+  --duration-reveal: 1000ms;
+  --duration-marquee-speed: 55;
+  --ease-standard: cubic-bezier(.22, 1, .36, 1);
+  --ease-reveal: cubic-bezier(.5, 1, .89, 1);
+  --ease-marquee: linear;
+  --reveal-threshold: .25;
+  --reveal-start-vh: .9;
+
+  /* Project art roles. */
+  --art-paper: #d9b994;
+  --art-amber: #d4a56d;
+  --art-rose: #b7826a;
+  --art-sand: #d9c5a4;
+  --art-wine: #7d5145;
+  --art-red: #ae4630;
+
+  /* Sumward interface palette; canvas artwork keeps its authored world colors. */
+  --game-bg: var(--bg);
+  --game-panel: var(--surface);
+  --game-raised: var(--surface-raised);
+  --game-line: var(--line);
+  --game-ink: var(--ink);
+  --game-muted: var(--muted);
+  --game-gold: var(--accent);
+  --game-highlight: var(--hero-ink);
+  --game-highlight-dark: var(--bg);
+  --game-overlay: color-mix(in srgb, var(--bg) 72%, transparent);
+  --game-overlay-heavy: color-mix(in srgb, var(--bg) 86%, transparent);
+  --game-overlay-soft: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+  --game-glow: color-mix(in srgb, var(--red) 12%, transparent);
+  --game-dots: color-mix(in srgb, var(--sand) 14%, transparent);
+  --game-shadow: color-mix(in srgb, #000 30%, transparent);
+  --game-shadow-solid: color-mix(in srgb, var(--bg) 88%, #000);
+  --game-line-strong: color-mix(in srgb, var(--sand) 68%, var(--line));
+  --game-line-soft: color-mix(in srgb, var(--sand) 32%, var(--line));
+  --game-gold-soft: color-mix(in srgb, var(--accent) 82%, var(--hero-ink));
+  --game-gold-dark: color-mix(in srgb, var(--accent) 62%, var(--bg));
+  --game-positive: var(--success);
+  --game-positive-glow: color-mix(in srgb, var(--success) 34%, transparent);
+  --game-world-1: var(--accent);
+  --game-world-2: var(--success);
+  --game-world-3: var(--red);
+  --game-world-4: #a4d4d8;
+  --game-world-5: #e3bc72;
+  --game-content-width: 76.25rem;
+  --game-header-height: 4.5rem;
+  --game-brand-size: 2.25rem;
+  --game-wordmark-width: 7rem;
+  --game-console-radius: .5625rem;
+  --game-mobile-width: 94%;
+  --game-card-radius: .375rem;
+  --game-line-tight: 1;
+  --game-line-none: 0;
+  --game-line-card: 1.1;
+  --game-line-dialog: 1.12;
+  --game-line-section: 1.25;
+  --game-line-body: 1.5;
+  --game-weight-bold: var(--weight-bold);
+  --game-weight-semibold: var(--weight-semibold);
+  --game-weight-medium: var(--weight-medium);
+  --game-opacity-full: 1;
+  --game-z-overlay: 3;
+  --game-z-mobile-overlay: 10;
+  --game-breakpoint-tablet: 800px;
+  --game-breakpoint-mobile: 650px;
+  --game-breakpoint-small: 370px;
+
+  /* Sumward's pixel interface dimensions and type sizes. */
+  --game-unit-100vh: 100vh;
+  --game-unit-0_8px: .8px;
+  --game-unit-8px: 8px;
+  --game-unit-1220px: 1220px;
+  --game-unit-1px: 1px;
+  --game-unit-72px: 72px;
+  --game-unit-12px: 12px;
+  --game-unit-11px: 11px;
+  --game-unit-36px: 36px;
+  --game-unit-112px: 112px;
+  --game-unit-0_12em: .12em;
+  --game-unit-10px: 10px;
+  --game-unit-0_15em: .15em;
+  --game-unit-4px: 4px;
+  --game-unit-6px: 6px;
+  --game-unit-3px: 3px;
+  --game-unit-9px: 9px;
+  --game-unit-34px: 34px;
+  --game-unit-14px: 14px;
+  --game-unit-5px: 5px;
+  --game-unit-16px: 16px;
+  --game-unit-2px: 2px;
+  --game-unit-26px: 26px;
+  --game-unit-7px: 7px;
+  --game-unit-neg-3px: -3px;
+  --game-unit-32px: 32px;
+  --game-unit-17px: 17px;
+  --game-unit-37px: 37px;
+  --game-unit-19px: 19px;
+  --game-unit-0_1em: .1em;
+  --game-unit-0_9vw: .9vw;
+  --game-unit-13px: 13px;
+  --game-unit-0_18em: .18em;
+  --game-unit-1_35em: 1.35em;
+  --game-unit-neg-6px: -6px;
+  --game-unit-248px: 248px;
+  --game-unit-32vw: 32vw;
+  --game-unit-438px: 438px;
+  --game-unit-1_55vw: 1.55vw;
+  --game-unit-24px: 24px;
+  --game-unit-1_24vw: 1.24vw;
+  --game-unit-18px: 18px;
+  --game-unit-15px: 15px;
+  --game-unit-52px: 52px;
+  --game-unit-28px: 28px;
+  --game-unit-23px: 23px;
+  --game-unit-neg-0_045em: -.045em;
+  --game-unit-0_09em: .09em;
+  --game-unit-0_025em: .025em;
+  --game-unit-0_86rem: .86rem;
+  --game-unit-40px: 40px;
+  --game-unit-1_48vw: 1.48vw;
+  --game-unit-21px: 21px;
+  --game-unit-neg-0_055em: -.055em;
+  --game-unit-neg-1px: -1px;
+  --game-unit-2vw: 2vw;
+  --game-unit-20px: 20px;
+  --game-unit-3vw: 3vw;
+  --game-unit-45px: 45px;
+  --game-unit-2_1vw: 2.1vw;
+  --game-unit-neg-0_04em: -.04em;
+  --game-unit-43px: 43px;
+  --game-unit-58px: 58px;
+  --game-unit-1_3em: 1.3em;
+  --game-unit-25px: 25px;
+  --game-unit-1vw: 1vw;
+  --game-unit-0_85em: .85em;
+  --game-unit-1_1vw: 1.1vw;
+  --game-unit-90px: 90px;
+  --game-unit-60px: 60px;
+  --game-unit-22px: 22px;
+  --game-unit-29vw: 29vw;
+  --game-unit-190px: 190px;
+  --game-unit-88px: 88px;
+  --game-unit-29px: 29px;
+  --game-unit-255px: 255px;
+  --game-unit-680px: 680px;
+  --game-unit-220px: 220px;
+  --game-unit-77px: 77px;
+  --game-unit-31px: 31px;
+
+  /* Sumward percentage layout values. */
+
+
+  /* Sumward percentage layout values. */
+  --game-unit-52pct: 52%;
+  --game-unit-10pct: 10%;
+  --game-unit-72pct: 72%;
+  --game-unit-90_5pct: 90.5%;
+  --game-unit-100pct: 100%;
+  --game-unit-4_5pct: 4.5%;
+  --game-unit-2_2pct: 2.2%;
+  --game-unit-38pct: 38%;
+  --game-unit-61pct: 61%;
+  --game-unit-33pct: 33%;
+  --game-unit-16pct: 16%;
+  --game-unit-66pct: 66%;
+  --game-unit-83pct: 83%;
+  --game-unit-96pct: 96%;
+  --game-unit-4pct: 4%;
+  --game-unit-1_5pct: 1.5%;
+  --game-unit-18pct: 18%;
+  --game-unit-50pct: 50%;
+  --game-unit-neg-50pct: -50%;
+  --game-unit-90pct: 90%;
+  --game-unit-94pct: 94%;
+  --game-unit-37pct: 37%;
+  --game-unit-43pct: 43%;
+
+  /* Print type and page geometry. */
+  --print-page-margin: 14mm;
+  --print-body-size: 9.5pt;
+  --print-body-line: 1.35;
+  --print-title-size: 24pt;
+  --print-section-size: 12pt;
+
+  /* Named breakpoint targets: mobile 810px, desktop 1280px. */
+  --breakpoint-mobile: 810px;
+  --breakpoint-desktop: 1280px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media print {
+  :root { color-scheme: light !important; }
 }

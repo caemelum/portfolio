@@ -1,6 +1,6 @@
 # Carmelo Balsarza’s portfolio
 
-The editorial redesign lives on the `redesign` branch. The site serves directly from the repository using plain HTML, CSS, and JavaScript. Fraunces is self-hosted under the license in `assets/fonts/OFL.txt`.
+The reference-inspired redesign is on the `apply-reference-theme` branch. The site serves directly from the repository using plain HTML, CSS, and JavaScript. Inter and Fraunces are self-hosted with their license notices in `assets/fonts/`.
 
 ## Local preview
 
@@ -14,8 +14,9 @@ From the repository folder, run `python -m http.server 8876 --bind 127.0.0.1` an
 | `data/site.js` | Editorial intro, badges, portrait paths, featured project IDs, short project descriptions, optional collections, and section order |
 | `js/site.js` | Shared masthead, footer, homepage teasers and full-page lists |
 | `js/resume.js` | The complete text resume |
-| `css/tokens.css` | Palette and type families |
+| `css/tokens.css` | Shared palette, type, spacing, layout, and motion tokens |
 | `css/styles.css` | Layout, interactive controls, mobile navigation, motion and print |
+| `DESIGN.md` | Reference audit, component mapping, motion details, and design deviations |
 | `js/interactions.js`, `js/play.js` | Ask, typing, maze, portrait gaze and tour |
 | `tools/pages.cjs` | Optional editor utility to refresh checked-in HTML metadata, page folders, robots.txt and sitemap.xml |
 
@@ -23,7 +24,7 @@ Project records can include `repo` and `live` URLs. Training records can include
 
 Keep the existing record IDs when editing. Project IDs link the three featured cards to individual entries on the projects page. To select a different project, change `featured` and its optional `taglines` entry. Affiliation uses the existing ICpEP-SE leadership record. Achievements use the eligibility record and education distinctions.
 
-The portfolio portrait is stored at `assets/portrait.jpg` and selected in `data/site.js`. For directional photos, put your images under `assets/profile/` and set `portfolio.portraits` to an object with `center`, `left`, `right`, `up`, and `down` paths. The shared palette and Arik inspired layout are defined in `css/tokens.css` and `css/styles.css`.
+The portfolio portrait is stored at `assets/portrait.jpg` and selected in `data/site.js`. For directional photos, put your images under `assets/profile/` and set `portfolio.portraits` to an object with `center`, `left`, `right`, `up`, and `down` paths. The shared palette and reference-inspired layout are defined in `css/tokens.css` and `css/styles.css`.
 
 ## Add or remove a section
 
@@ -37,7 +38,7 @@ For a new kind of section, add its slug and label to `sections`, add its availab
 
 ## Appearance and controls
 
-Edit `css/tokens.css` to change the light and dark palettes together. To switch accents, uncomment one of the named **Deep Emerald** or **Royal Navy** blocks. Leave the other commented. The site follows the system theme until a visitor chooses a theme. Reduced motion suppresses the entrance effect and photo movement.
+Edit `css/tokens.css` to change the warm charcoal, ivory, gold, and red palette or the alternate warm light palette. The dark theme is the default; the visitor’s selection is saved locally. Reduced motion suppresses the entrance effect, marquee, and photo movement.
 
 Ask opens with Ctrl/Cmd+K. The typing test opens with Ctrl/Cmd+J or T. Tab restarts an active or finished test from the typing field, and Shift+Tab moves backward. The maze opens with G and supports WASD, arrow keys, and touch buttons. Escape closes any dialog. The four-step tour remembers dismissal or completion on the device. Replay it from the footer. Shortcut handlers ignore editable fields.
 
@@ -52,14 +53,14 @@ Blog posts, recommendations and homepage stats were omitted because no suitable 
 
 ## Publish after approval
 
-1. Approve and review the redesign locally. This branch has no automatic deployment on push.
-2. When choosing the remote, create an empty public GitHub repository and select **Settings → Pages → Source → GitHub Actions**. Set the canonical URL to the final Pages URL and run `node tools/pages.cjs`. Commit those changes on `redesign`.
-3. After approval to publish, connect the repository. In this Windows workspace the repository was created under another local account. The following commands scope Git’s ownership exception to the command. Replace the uppercase account and repository placeholders with your values.
+1. Review the redesign locally. The reference source folder is ignored by Git and excluded from the Pages artifact.
+2. When choosing the remote, create an empty public GitHub repository and select **Settings → Pages → Source → GitHub Actions**. Set the canonical URL to the final Pages URL and run `node tools/pages.cjs`.
+3. After review, merge `apply-reference-theme` into `main` and connect the repository if needed. The Pages workflow deploys on pushes to `main` or a manual workflow run. Replace the uppercase account and repository placeholders with your values.
 
    ```powershell
    git -c safe.directory=E:/Resume remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
    git -c safe.directory=E:/Resume switch main
-   git -c safe.directory=E:/Resume merge --ff-only redesign
+   git -c safe.directory=E:/Resume merge --ff-only apply-reference-theme
    git -c safe.directory=E:/Resume push -u origin main
    ```
 
