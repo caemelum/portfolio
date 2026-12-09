@@ -6,6 +6,7 @@ Sumward.input = (() => {
     "KeyA", "KeyD", "Space", "Enter", "NumpadEnter", "Escape", "KeyM", "KeyH", "KeyF"]);
   const normalize = code => code === "NumpadEnter" ? "Enter" : code;
   window.addEventListener("keydown", event => {
+    if(event.target.closest?.("select"))return;
     if (event.ctrlKey || event.metaKey || event.altKey || !handled.has(event.code)) return;
     // Keep native keyboard activation for the utility buttons.
     if ((event.code === "Enter" || event.code === "Space") && event.target.closest?.("button")) return;

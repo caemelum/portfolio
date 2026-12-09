@@ -8,16 +8,24 @@
     score:0,lives:cfg.lives,coins:0,notice:"",noticeTime:0,muted:read("sumward.muted","false")==="true",
     sound:S.audio.play};
   S.audio.setMuted(g.muted);
+  const savedMode=read("sumward.difficulty","classic");
+  g.difficulty=Object.hasOwn(cfg.modes,savedMode)?savedMode:"classic";
+  g.setDifficulty=name=>{
+    if(g.mode!=="title" || !Object.hasOwn(cfg.modes,name))return;
+    g.difficulty=name;save("sumward.difficulty",name);S.ui.refresh(g);
+  };
 
   function mode(next) {g.mode=next; S.ui.refresh(g); S.ui.focus();}
   function announce(text,seconds=1.8) {g.notice=text;g.noticeTime=seconds;}
   function loadLevel(index) {
     // Level-local objects and math stats reset here. Score and coins carry forward.
+    const settings=cfg.modes[g.difficulty];
     g.index=index;g.world=S.makeWorld(index);S.objects.make(g.world);
+    for(const enemy of g.world.enemies)enemy.speed*=settings.patrol;
     const lastQuestion=g.math?.last || "";
-    g.math=S.math.session(g.world.data);g.math.last=lastQuestion;
+    g.math=S.math.session(g.world.data,settings);g.math.last=lastQuestion;
     g.player=S.newPlayer(g.world.spawn,g.world.data.floorY-18);
-    g.lives=cfg.lives;g.entryScore=g.score;g.entryCoins=g.coins;
+    g.lives=settings.lives;g.entryScore=g.score;g.entryCoins=g.coins;
     S.renderer.prepare(g);
     announce(g.world.data.name+" · Follow the trail to the right",2.8);mode("play");
   }
@@ -83,7 +91,7 @@
       reward(q.problem.text+" = "+q.problem.answer+(q.tile.gate?" · Gate open!":" · +1 coin!"));mode("play");
     }else{
       const {a,b,sign}=q.problem;
-      const hints={"+":"Count on "+b+" from "+a+".","−":"Count back "+b+" from "+a+".","×":"Think of "+a+" groups of "+b+"."};
+      const hints={"+":"Count on "+b+" from "+a+".","−":"Count back "+b+" from "+a+".","×":"Think of "+a+" groups of "+b+".","÷":"How many groups of "+b+" fit into "+a+"?"};
       q.feedback="Try again! "+(hints[sign]||"Take your time.");g.sound("wrong");S.ui.question(g);
     }
   }

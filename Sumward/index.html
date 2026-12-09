@@ -34,7 +34,7 @@
           <div class="title-copy">
             <div class="title-kicker"><span aria-hidden="true">✦</span> A MATH ADVENTURE</div>
             <h1><span class="sr-only">Sumward</span><canvas class="big-title" id="title-art" aria-hidden="true"></canvas></h1>
-            <p>Run, jump, and solve your way through<br>three enchanted worlds.</p>
+            <p>Run, jump, and solve your way through<br>six enchanted worlds.</p>
             <button id="start-button" class="gold-button" type="button"><i class="play-triangle"></i>Start adventure <kbd>ENTER</kbd></button>
           </div>
         </div>
@@ -62,7 +62,11 @@
       <div class="map-heading">
         <h2 id="map-heading"><canvas data-icon="map"></canvas>World map</h2>
         <span class="map-line"></span>
-        <span class="cleared"><b id="cleared-count">0 / 3</b> CLEARED</span>
+        <span class="cleared"><b id="cleared-count">0 / 6</b> CLEARED</span>
+      </div>
+      <div class="difficulty-control"><label for="difficulty">Trail difficulty</label>
+        <select id="difficulty" aria-describedby="difficulty-detail"></select>
+        <span id="difficulty-detail"></span>
       </div>
       <div id="world-cards" class="world-cards"></div>
     </section>

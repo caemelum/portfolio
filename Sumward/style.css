@@ -84,6 +84,9 @@ h1 { margin: 7px 0 5px -6px; line-height: 0; }
 .cleared { color: #ad9db7; font-size: 10px; letter-spacing:.09em; }
 .cleared b { color: #e0d3de; margin-right: 4px; font-size: 12px; letter-spacing: .025em; }
 .world-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.difficulty-control { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:0 0 16px; font:600 .86rem var(--sans); }
+.difficulty-control select { min-height:40px; border:1px solid var(--muted); border-radius:5px; padding:4px 10px; color:var(--ink); background:var(--panel); font:inherit; }
+#difficulty-detail { color:var(--muted); font-weight:400; }
 .world-card {
   display: block; text-align: left; min-width: 0; padding: 0; overflow: hidden;
   border: 1px solid #514355; background: #2a2432; border-radius: 6px; box-shadow: 0 3px 0 #130f1b;

@@ -11,6 +11,9 @@ Sumward.ui = (() => {
   }
   function focus() {stage.focus({preventScroll:true});}
   function init(g) {
+    const difficulty=byId("difficulty");
+    for(const [value,mode] of Object.entries(S.config.modes))difficulty.add(new Option(mode.label,value));
+    difficulty.onchange=()=>g.setDifficulty(difficulty.value);
     document.querySelectorAll("[data-icon]").forEach(el=>S.art.icon(el,el.dataset.icon));
     document.querySelectorAll("[data-word]").forEach(el=>S.lettering.paint(el,el.dataset.word));
     S.lettering.paint(byId("title-art"),"SUMWARD",true);
@@ -61,6 +64,11 @@ Sumward.ui = (() => {
     panel.querySelector("button").addEventListener("click",callback);
   }
   function refresh(g) {
+    const mode=S.config.modes[g.difficulty];
+    byId("difficulty").value=g.difficulty;
+    byId("difficulty").disabled=g.mode!=="title";
+    const detail={explorer:"Smaller numbers · slower critters",classic:"Standard puzzles and patrols",expert:"Larger numbers · faster critters"};
+    setText(byId("difficulty-detail"),mode.lives+" lives · "+detail[g.difficulty]);
     const title=g.mode==="title" || (g.mode==="help" && g.helpReturn==="title");
     byId("title-screen").hidden=!title || g.mode==="help";
     stage.classList.toggle("on-title",title);
@@ -93,7 +101,7 @@ Sumward.ui = (() => {
         g.index===S.levels.length-1?"Finish adventure":"Next world",g.advance);
     }
     if(g.mode==="over")dialog("Rest stop","Lantern out",'<p>Light it again and give this trail another go.</p>',"Retry world",g.retry);
-    if(g.mode==="win")dialog("All worlds cleared","The trail is alight!",'<p>You restored all three lantern trails.</p><div class="stats"><span><b>'+g.score+
+    if(g.mode==="win")dialog("All worlds cleared","The trail is alight!",'<p>You restored all '+S.levels.length+' lantern trails.</p><div class="stats"><span><b>'+g.score+
       '</b>Score</span><span><b>'+g.coins+'</b>Coins</span></div>',"World map",g.home);
     updateHud(g);
   }

@@ -1,6 +1,6 @@
 # Sumward
 
-Guide Wicklet, a small lantern keeper, through three pixel-art worlds. Collect coins, jump across gaps, and solve the lantern gates to reach the flags at the end of each trail.
+Guide Wicklet, a small lantern keeper, through six pixel-art worlds. Collect coins, jump across gaps, and solve the lantern gates to reach the flags at the end of each trail.
 
 ## Run
 
@@ -28,13 +28,19 @@ The game pauses when its window loses focus. Choose **Return to world map** in t
 | Lantern Vale | Addition with sums up to 20 |
 | Gloamwood | Subtraction within 20, with nonnegative answers |
 | Starfall Keep | Addition, subtraction, and introductory multiplication |
+| Bellflower Mill | Whole-number division |
+| Copper Switchback | Multiplication and division |
+| Lastlight Spire | All four operations |
+
 
 - **Golden rune blocks** reveal a problem when you jump into their underside. Choose one of three answers and confirm with Enter. A correct answer earns one coin and 50 points. A missed answer gives a counting hint and another try.
 - **Lantern gates** present a question as you approach. A correct answer removes the barrier. Both gates in the final world practice multiplication.
 - **Numbered glowbugs** offer an optional challenge. Read the target equation and land on the bug carrying its answer. A matching stomp awards one coin and 50 points. You can walk past the whole group.
 - **Bramble critters** patrol short stretches of the trail. Jump over them or land on one for 20 points. Touching one from the side or falling into a gap costs one life.
 - **Trail coins** are worth 10 points each. The teal checkpoint flags mark safe respawn positions. After a fall or collision, the keeper briefly blinks with protection.
-- **Finish flags** lead to the level summary. Accuracy is the percentage of submitted answers that were correct, including glowbug answers and retries. Each level starts with three lives. Retrying after game over restores the score and coin totals you had on entering that world.
+- **Finish flags** lead to the level summary. Accuracy is the percentage of submitted answers that were correct, including glowbug answers and retries. Lives reset to the selected mode?s allowance at the start of each level. Retrying after game over restores the score and coin totals you had on entering that world.
+
+Choose a difficulty on the world map before starting. Explorer gives five lives, smaller numbers and slower patrols. Classic gives three lives and the original patrol speed. Expert gives two lives, larger numbers and faster patrols. Unlocks carry over between modes, including progress from the original three worlds.
 
 Three correct answers in a row increase the difficulty by one tier. Two consecutive misses lower it by one. The new tier applies to the next question. World unlocks and your sound preference are saved when the browser allows local storage. Reloading starts at the title screen.
 
