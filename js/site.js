@@ -56,7 +56,7 @@ function content(id,full){
  }
 }
 const hero='<section class="hero" id="hero"><div class="hero-copy"><p class="role">'+esc(b.role)+'</p><h1>'+esc(b.name)+'</h1><p class="intro">'+esc(s.intro)+'</p><p class="sub">'+esc(b.availability)+'.</p><div class="chips">'+s.badges.slice(0,3).map(chip).join("")+'</div><div class="actions">'+link("resume/","Read resume","button primary")+mail+social()+'</div></div><figure class="portrait"><div class="mat"><img src="'+url(s.portrait)+'" width="288" height="288" alt="'+esc(b.name)+'"></div></figure></section>';
-const utility='<div class="utility" id="play"><span>Interactive desk</span>'+tool("typing",'Typing test <kbd>T</kbd>')+tool("game",'Margin maze <kbd>G</kbd>')+'</div>';
+const utility='<div class="utility" id="play"><span>Interactive desk</span>'+link("Sumward/index.html","Play Sumward","button primary")+'</div>';
 const main=document.querySelector("main");
 if(page==="home"){
  main.innerHTML=hero+utility+'<div class="collection">'+sections.map(([id,label])=>'<section class="section" id="'+id+'"><div class="rowhead"><h2>'+label+'</h2>'+link(id+'/',id==="contact"?"Contact details →":"All "+label+" →","jump")+'</div>'+content(id,false)+'</section>').join("")+'</div>';

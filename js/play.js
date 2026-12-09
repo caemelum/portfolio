@@ -65,7 +65,7 @@ handlers.set("tour",(title,body)=>{
  const steps=[
    ["#hero h1","Profile","Your starting point for my work, studies, and contact details."],
    [".collection .rowhead","Section directory","Follow an “All” link for the complete collection."],
-   ["#play","Interactive desk","Try the typing test or navigate the margin maze."],
+   ["#play","Interactive desk","Play Sumward, my arithmetic platformer. Press Enter on its title screen to start."],
    ["button[data-tool=ask]","Ask me anything","Ask about projects or skills, or jump straight to a page."]
  ];
  let step=0,highlight;

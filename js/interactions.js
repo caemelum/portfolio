@@ -38,7 +38,7 @@ document.addEventListener("keydown",event=>{
  if(dialog.open || event.repeat || event.isComposing || event.target.closest("input,textarea,select,[contenteditable=true]"))return;
  const key=event.key.toLowerCase(), command=event.ctrlKey || event.metaKey;
  if(event.altKey || event.shiftKey)return;
- const name=command?({k:"ask",j:"typing"}[key]):({t:"typing",g:"game"}[key]);
+ const name=command && key==="k" ? "ask" : null;
  if(name && handlers.has(name)){event.preventDefault();show(name);}
 });
 handlers.set("ask",(title,body)=>{

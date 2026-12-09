@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191620">
+  <title>Sumward · Math Adventure</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell nav">
+      <div class="brand" aria-label="Sumward Arcade">
+        <canvas data-icon="brand" class="brand-mark" aria-hidden="true"></canvas>
+        <canvas data-word="Sumward" class="wordmark" aria-hidden="true"></canvas>
+        <span class="brand-tag">ARCADE</span>
+      </div>
+      <nav aria-label="Game options">
+        <button type="button" id="sound-button" title="Toggle sound (M)"><canvas data-icon="sound"></canvas><span id="sound-label">Sound on</span><kbd>M</kbd></button>
+        <button type="button" id="help-button" title="How to play (H)"><canvas data-icon="book"></canvas><span>How to play</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="console" aria-label="Adventure console">
+      <div class="console-bar">
+        <span class="console-name"><canvas data-icon="pad"></canvas>GAME CONSOLE</span>
+        <span class="status"><i></i><span id="console-status">READY TO PLAY</span></span>
+      </div>
+      <div class="stage" id="stage" tabindex="-1">
+        <canvas id="game" width="640" height="228" aria-label="Sumward platforming trail"></canvas>
+        <div id="title-screen">
+          <div class="title-copy">
+            <div class="title-kicker"><span aria-hidden="true">✦</span> A MATH ADVENTURE</div>
+            <h1><span class="sr-only">Sumward</span><canvas class="big-title" id="title-art" aria-hidden="true"></canvas></h1>
+            <p>Run, jump, and solve your way through<br>three enchanted worlds.</p>
+            <button id="start-button" class="gold-button" type="button"><i class="play-triangle"></i>Start adventure <kbd>ENTER</kbd></button>
+          </div>
+        </div>
+        <div id="hud" hidden>
+          <div class="hud-values">
+            <span><canvas data-icon="heart"></canvas><b id="life-count">3</b><span class="sr-only"> lives</span></span>
+            <span><canvas data-icon="coin"></canvas><b id="coin-count">0</b><span class="sr-only"> coins</span></span>
+            <span class="score">SCORE <b id="score-count">0</b></span>
+          </div>
+          <div id="hud-topic"></div>
+        </div>
+        <div id="trail-hint" role="status" hidden></div>
+        <div id="panel" class="overlay" hidden></div>
+      </div>
+      <div class="control-bar">
+        <span class="control-label">CONTROLS</span>
+        <div class="key-group"><kbd>←</kbd><kbd>→</kbd><span>Move</span></div>
+        <div class="key-group"><kbd>Space</kbd><span>Jump</span></div>
+        <div class="key-group"><kbd>Enter</kbd><span>Confirm</span></div>
+        <div class="key-group"><kbd>Esc</kbd><span>Pause</span></div>
+        <button id="expand-button" type="button" aria-label="Enter fullscreen (F)" title="Fullscreen (F)"><canvas data-icon="expand"></canvas></button>
+      </div>
+    </section>
+    <section class="map" aria-labelledby="map-heading">
+      <div class="map-heading">
+        <h2 id="map-heading"><canvas data-icon="map"></canvas>World map</h2>
+        <span class="map-line"></span>
+        <span class="cleared"><b id="cleared-count">0 / 3</b> CLEARED</span>
+      </div>
+      <div id="world-cards" class="world-cards"></div>
+    </section>
+    <footer><canvas data-icon="spark"></canvas><span class="tip-label">TRAIL TIP</span><span id="tip-text">Bump a golden rune block from below to find a math puzzle.</span></footer>
+  </main>
+  <!-- Ordered classic modules keep the adventure playable by double-clicking this file. -->
+  <script src="src/config.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/sprites.js"></script>
+  <script src="src/lettering.js"></script>
+  <script src="src/landscape.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/player.js"></script>
+  <script src="src/math.js"></script>
+  <script src="src/objects.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
